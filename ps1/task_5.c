@@ -10,7 +10,7 @@ void check();
 void oleg();
 
 int main(){
-    turn_on("task_5.kw");
+    turn_on("task_5_1.kw");
     set_step_delay(100);
 
     while(!facing_east()){

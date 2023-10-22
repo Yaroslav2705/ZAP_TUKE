@@ -11,7 +11,7 @@ void turn_road();
 void do_it_next();
 
 int main(){
-    turn_on("task_4.kw");
+    turn_on("test_4.kw");
     
     set_step_delay(100);
 

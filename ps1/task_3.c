@@ -45,17 +45,30 @@ int main(){
              }}
 
       if(front_is_blocked()){
-           turn_left();
-           while(front_is_clear()){
-             if(facing_north()){
-              step();}}
-           if(front_is_blocked()){
-              turn_left();}
-              while(front_is_clear()){step();
-                 if(front_is_blocked()){
-                    turn_left();
-                    turn_left();
-                    break;}}}
+            turn_left();
+            turn_left();
+            while(front_is_clear()){step();}
+            turn_right();
+            step();
+            turn_right();
+            while(front_is_clear()){
+                    step();}
+            turn_left();
+            turn_left();
+            while(!beepers_present()){
+                step();}
+            turn_right();
+            while(front_is_clear()){ 
+                    step();}
+            turn_left();
+            while(front_is_clear()){
+                step();}
+            while(front_is_blocked()){
+            turn_left();
+            turn_left();
+            break;}}
+
+
 
     turn_off();
 
@@ -73,9 +86,17 @@ void turn_right(){
 void step_pro(){
      if(facing_west()){
         turn_left();
+        if(front_is_clear()){
+       
         step();
         turn_left();
-        }}
+        }
+else{turn_right();
+     while(front_is_clear()){step();}
+     turn_left();
+     turn_left();
+     while(front_is_clear()){step();}
+}        }}
 
 void check(){
            if(facing_west()){ if(!beepers_present()){
