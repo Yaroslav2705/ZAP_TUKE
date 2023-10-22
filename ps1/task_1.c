@@ -5,7 +5,7 @@ void turn_right();
 void come_back();
 
 int main(){
-    turn_on("test_1.kw");
+    turn_on("task_1.kw");
 
     set_step_delay(100);
     
