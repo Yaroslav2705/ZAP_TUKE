@@ -5,14 +5,28 @@ void turn_right();
 void come_back();
 
 int main(){
-    turn_on("task_1.kw");
+    turn_on("test_1.kw");
 
     set_step_delay(100);
-
+    
     put_beeper();
-   if(front_is_clear()){ step();}
-   else{turn_left();
-   step();}
+    if(front_is_clear()){
+           step();}
+    else{turn_left();
+        while(right_is_blocked()){ step();}
+        turn_right();
+        step();
+        if(front_is_clear() && right_is_blocked()){
+            step();}
+        turn_right();
+        while(front_is_clear()){step();}
+        turn_left();
+       
+        
+        }
+    
+
+   
 
     while(!beepers_present()){
         if(front_is_blocked()){jump_over();}
