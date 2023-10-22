@@ -13,79 +13,18 @@ int main(){
     turn_on("task_5_1.kw");
     set_step_delay(100);
 
-    while(!facing_east()){
-       turn_left();}
-
-    put_beeper();
-
-    while(front_is_clear()){
+   while(front_is_clear()){
           step();
              if(!beepers_present()){
-                put_beeper();}}
-
-    if(front_is_blocked()){
-        turn_left();
-        while(front_is_clear()){
-                step();
-                if(!beepers_present()){put_beeper();}
-                }}
-
-    turn_left();
-
-    while(front_is_clear()){
-            step();
-            if(!beepers_present()){
-                put_beeper();}}
-                
-    if(facing_west()){
-        turn_left();
-        step();
-        if(!beepers_present()){
-        put_beeper();
-        step();
-        }}
-        
+                if(right_is_blocked()){
+                put_beeper();}
+                step();}
 
 
-
-            step();
-            while(!beepers_present()){
-                oleg();
-               }
-               turn_around();
-               step();
-               turn_right();
-               step();
-         while(!beepers_present()){
-                oleg();}
-
-                turn_around();
-                step();
-                put_beeper();
-                while(front_is_clear()){
-                    step();
-                    if(beepers_present()){
-                        pick_beeper();}}
-
-               turn_around();
-               put_beeper();
-
-                while(front_is_clear()){
-                    step();
-                    if(beepers_present()){
-                        pick_beeper();}}
-               turn_around();
-               put_beeper();
-               step();
-
-               while(!beepers_present()){
-                        step();
-                        if(beepers_present()){
-                            pick_beeper();
-                            if(!facing_north()){
-                            turn_left();
-                            break;
-                            }}}
+   while(facing_east()){ if(beepers_present()){
+        break;}}}
+    
+   
 
 
     turn_off();
