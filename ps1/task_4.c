@@ -46,10 +46,10 @@ int main(){
             step();
             turn_right();}}}
 
-
+            if(front_is_blocked()){
             if(right_is_blocked()){
                 if(left_is_clear()){
-                    do_it_next();}}
+                    do_it_next();}}}
 
              if(front_is_blocked()){
              if(facing_north()){
