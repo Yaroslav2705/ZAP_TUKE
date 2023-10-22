@@ -5,7 +5,7 @@ void step_pro();
 void check();
 
 int main(){
-    turn_on("task_3_1.kw");
+    turn_on("task_3.kw");
     
     set_step_delay(100);
     
