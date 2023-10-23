@@ -10,21 +10,84 @@ void check();
 void oleg();
 
 int main(){
-    turn_on("task_5_1.kw");
+    turn_on("task_5.kw");
     set_step_delay(100);
-
-   while(front_is_clear()){
-          step();
-             if(!beepers_present()){
-                if(right_is_blocked()){
-                put_beeper();}
-                step();}
-
-
-   while(facing_east()){ if(beepers_present()){
-        break;}}}
     
-   
+    while(!facing_east()){turn_left();}
+
+    while(front_is_clear()){
+        step();}
+
+   if(left_is_clear()){ turn_left();}
+   else{turn_around();}
+    
+
+    while(front_is_clear()){
+            step();
+            if(!beepers_present()){
+                turn_around();
+                step();
+                turn_around();
+                put_beeper();
+                step();}
+             else{
+                 turn_around();
+                  while(front_is_clear()){
+                        step();
+                       if(beepers_present()){ pick_beeper();}}
+                        turn_around();
+                        if(!beepers_present()){put_beeper();}
+                  while(front_is_clear()){
+                        step();
+                        if(beepers_present()){pick_beeper();}}
+                        turn_around();
+                        if(!beepers_present()){put_beeper();}
+                        break;}
+             if(front_is_blocked()){
+                turn_left();}}
+
+           step();
+           while(!beepers_present()){
+                    oleg();}
+                    turn_around();
+                    step();
+                    turn_right();
+                    step();
+
+           while(!beepers_present()){
+                  oleg();}
+
+                  turn_around();
+                  step();
+                  put_beeper();
+                  while(front_is_clear()){
+                        step();
+                        if(beepers_present()){
+                            pick_beeper();}}
+
+                   turn_around();
+                   put_beeper();
+
+                   while(front_is_clear()){
+                         step();
+                            if(beepers_present()){
+                                pick_beeper();}}
+                       turn_around();
+                       put_beeper();
+                       step();
+
+                       while(!beepers_present()){
+                                step();
+                                if(beepers_present()){
+                                    pick_beeper();
+                                    while(!facing_north()){
+                                        turn_left();}
+                                        break;}}
+                                    
+
+                
+    
+
 
 
     turn_off();
