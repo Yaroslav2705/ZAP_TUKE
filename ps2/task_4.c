@@ -2,11 +2,11 @@
 
 int main(){
      
-     int nod(int x, int y){
-       if(y == 0){
-            return x;}
-       else{ 
-            return nod(y, x % y);}}
+     //int nod(int x, int y){
+       //if(y == 0){
+         //   return x;}
+       //else{ 
+         //   return nod(y, x % y);}}
 
      int n;
      printf("Enter a number: ");
@@ -20,9 +20,9 @@ int main(){
         int result = 1;
 
         for (int i = 2; i < n; i++){
-          if(nod(i, n) == 1){
+          //if(nod(i, n) == 1){
             result++;
-                }}
+                }
 
           return result;
           }

@@ -31,11 +31,8 @@ int main() {
 
     int result = bank_notes(price);
 
-    if (result == -1) {
-    printf("-1\n");
-    } else {
     printf("%d\n", result);
-    }
+    
 
     return 0;
     }
