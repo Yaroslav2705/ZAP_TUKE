@@ -2,8 +2,10 @@
 #include <math.h>
 
 float lift_a_car(const int stick_length, const int human_weight, const int car_weight);
-float unit_price(const int pack_price, const int rolls_count, const int pieces_count);
-int euler (const int n);
+float unit_price(const float pack_price, const int rolls_count, const int pieces_count);
+int bank_notes(const int price);
+int euler(const int n);
+int found_missing_number(const int art[], const int n);
 
 int main(){
 
@@ -19,14 +21,56 @@ float lift_a_car(const int stick_length, const int human_weight, const int car_w
     return y/100;}
 
 float unit_price(const float pack_price, const int rolls_count, const int pieces_count){
-     float x = ((pack_price * 100) / (rolls_count * pieces_count)) * 100;
+     float x = ((float)(pack_price * 100) / (rolls_count * pieces_count)) * 100;
      float y = roundf(x);
      return y/100;
      }
 
-int euler (const int n){
-    int result = 1;
-    for(int i = 2, i < n; i++){
-        result++;
+int euler(const int n){
+    int nod(int x, int y){
+        if(y == 0){
+            return x;}
+         else{
+            return nod(y, x % y);}}
+
+     int result = 1;
+     for (int i = 2; i < n; i++){
+        if(nod(i, n) == 1){
+            result++ ;
+            }}
+     return result;}
+
+int bank_notes(const int price){
+    if(price < 0){
+        return -1;
         }
-        return result;}
+
+     int x[] = {200, 100, 50, 20, 10};
+     int y[] = {0, 0, 0, 0, 0};
+
+     int price_now = price;
+
+     for (int a = 0; a < 5; a++){
+        while(price_now >= x[a]){
+            y[a]++;
+            price_now -= x[a];
+            }
+            }
+
+        if(price_now == 0){
+            return y[0] + y[1] + y[2] + y[3] + y[4];
+        } else {
+            return -1;
+        }}
+
+int find_missing_number(const int arr[], const int n){
+    int sum = 0;
+
+    for(int a = 0; a < n; a++){
+        sum += arr[a];
+    }
+
+    int sum_now = (n * (n + 1)) / 2;
+
+    return sum_now - sum;
+    }

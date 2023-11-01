@@ -1,38 +1,40 @@
 #include <stdio.h>
 
+int bank_notes(const int price);
+
 int main() {
+
+    printf("Enter a ban: ");
     int price;
-    printf("Enter a banknotes: ");
     scanf("%d", &price);
-    int noteValues[] = {200, 100, 50, 20, 10};
-    int noteCounts[] = {0, 0, 0, 0, 0};
-    
+   
+    bank_notes(price);
 
-    int bank_notes(const int price) {
-    if (price < 0) {
-    return -1;
-    }
-    
-    int price_now = price;
-
-    for (int i = 0; i < 5; i++) {
-    while (price_now >= noteValues[i]) {
-    noteCounts[i]++;
-    price_now -= noteValues[i];
-    }
-    }
-
-    if (price_now == 0) {
-    return noteCounts[0] + noteCounts[1] + noteCounts[2] + noteCounts[3] + noteCounts[4];
-    } else {
-    return -1;
-    }
-    }
-
-    int result = bank_notes(price);
-
-    printf("%d\n", result);
+    printf("%d\n", bank_notes(price));
     
 
     return 0;
     }
+
+int bank_notes(const int price){
+    if(price < 0){
+        return -1;
+        }
+
+    int x[] = {200, 100, 50, 20, 10};
+    int y[] = {0, 0, 0, 0, 0};
+
+    int price_now = price;
+
+    for( int a = 0; a < 5 ; a++){
+        while(price_now >= x[a]){
+            y[a]++;
+            price_now -= x[a];
+            }
+            }
+
+     if(price_now == 0){
+        return y[0] + y[1] + y[2] + y[3] + y[4];
+     } else {
+        return -1;
+     }}
