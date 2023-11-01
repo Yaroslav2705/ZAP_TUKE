@@ -1,12 +1,13 @@
 #include <stdio.h>
 #include <math.h>
 
-int main(){
-    printf("Choice a task (1, 2, 3, 4) : ");
-    int choice;
-    scanf("%d", &choice);
+float lift_a_car(const int stick_length, const int human_wight, const int car_weight);
+float unit_price(const float pack_price, const int rolls_count, const int pieces_count);
 
-    if(choice == 1){
+
+int main(){
+        
+        //task_1
         
         printf("Enter the stick length: ");
         int stick_length;
@@ -20,18 +21,12 @@ int main(){
         int car_weight;
         scanf("%d", &car_weight);
 
-        float lift_a_car(const int stick_length, const int human_weight, const int car_weight){
-            float x = ((float)(stick_length * human_weight)/(human_weight + car_weight)) * 100;
-            float y = roundf(x);
-            return y/100;
-        }
+        float lift_a_car = (roundf(((float)(stick_length * human_weight)/(human_weight + car_weight)) * 100))/100;
+            
+        printf("%.4f\n", lift_a_car);
+                
+        //task_2
 
-        printf("%.4f\n", lift_a_car(stick_length, human_weight, car_weight));
-
-        }
-
-    if(choice == 2){
-        
         printf("Enter a pack price: ");
         float pack_price;
         scanf("%f", &pack_price);
@@ -44,18 +39,12 @@ int main(){
         int pieces_count;
         scanf("%d", &pieces_count);
 
-        float unit_price(const float pack_price, const int rolls_count, const int pieces_count){
-            float x = ((pack_price * 100) / (rolls_count * pieces_count)) * 100;
-            float y = roundf(x);
-            return y/100;
-        }
-
-        printf("%.4f\n", unit_price(pack_price, rolls_count, pieces_count));
-
-        }
-
-    if(choice == 3){
+        float unit_price = (roundf((float)((pack_price * 100) / (rolls_count * pieces_count)) * 100))/100;
+         
+        printf("%.4f\n", unit_price);
         
+        //task_3
+
         int price;
         printf("Enter a banknotes: ");
         scanf("%d", &price);
@@ -84,10 +73,7 @@ int main(){
 
             printf("%d\n", result);
             
-
-    }
-        
-    if(choice == 4){
+    //task_4
         
         int nod(int x, int y){
             if( y == 0){
@@ -113,7 +99,7 @@ int main(){
             }       
             printf("%d\n", euler(n));
         }   
-        }
+        
 
         return 0;
         }
