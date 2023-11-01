@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <math.h>
 
 int main(){
     
@@ -15,10 +16,12 @@ int main(){
     scanf("%d", &pieces_count);
 
     float unit_price(const float pack_price, const int rolls_count, const int pieces_count){
-    return ((pack_price * 100) / ( rolls_count * pieces_count));
+        float x = ((pack_price * 100) / ( rolls_count * pieces_count)) * 100;
+            float y = roundf(x);
+                return y/100;
     }
 
-    printf("Unit price : %.2f\n", unit_price(pack_price, rolls_count, pieces_count));
+    printf("Unit price : %.4f\n", unit_price(pack_price, rolls_count, pieces_count));
 
     return 0;
 
