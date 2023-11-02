@@ -5,7 +5,7 @@ float lift_a_car(const int stick_length, const int human_weight, const int car_w
 float unit_price(const float pack_price, const int rolls_count, const int pieces_count);
 int bank_notes(const int price);
 int euler(const int n);
-int find_missing_number(const int arr[], const int n);
+int find_missing_number(const int n, const int arr[]);
 int array_min(const int input_array[], const int array_size);
 int array_max(const int input_array[], const int array_size);
 
@@ -64,7 +64,7 @@ int bank_notes(const int price){
             return -1;
         }}
 
-int find_missing_number(const int arr[], const int n){
+int find_missing_number(const int n, const int arr[]){
     int sum = 0;
 
     for(int a = 0; a < n; a++){
