@@ -8,6 +8,7 @@ int euler(const int n);
 int find_missing_number(const int n, const int arr[]);
 int array_min(const int input_array[], const int array_size);
 int array_max(const int input_array[], const int array_size);
+void podium(const int n, int arr[]);
 
 int main(){
 
@@ -100,3 +101,9 @@ int array_max(const int input_array[], const int array_size){
             }
             }
             return max_value;}
+
+void podium(const int n, int arr[]){
+    arr[0] = n;
+    arr[2] = n - 1;
+    arr[1] = n - 2;
+    }
