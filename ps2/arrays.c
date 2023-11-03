@@ -9,8 +9,10 @@ int find_missing_number(const int n, const int arr[]);
 int array_min(const int input_array[], const int array_size);
 int array_max(const int input_array[], const int array_size);
 void podium(const int n, int arr[]);
+int factorize_count(const int n);
 
 int main(){
+
 
 return 0;
 
@@ -107,3 +109,26 @@ void podium(const int n, int arr[]){
      arr[1] = n;
      arr[2] = n - 2;
      }
+
+int factorize_count(const int n){
+    int x = 2;
+    int y = 0;
+    int z = 0;
+
+    int num = n;
+
+    while(num > 1){
+        if(x == 0){
+            break;}
+        if(num % x == 0){
+            if(x != y){
+                z++;
+                }
+            y = x;
+            num /= x;
+        } else {
+            x++;
+            }
+            }
+            return z;
+            }
