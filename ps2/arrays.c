@@ -105,9 +105,9 @@ int array_max(const int input_array[], const int array_size){
             return max_value;}
 
 void podium(const int n, int arr[]){
-     arr[0] = n - 1;
-     arr[1] = n;
-     arr[2] = n - 2;
+     arr[0] = n/3;
+     arr[1] = n/3 + 1;
+     arr[2] = n/3 - 1;
      }
 
 int factorize_count(const int n){
