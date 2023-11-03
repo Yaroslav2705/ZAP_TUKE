@@ -68,15 +68,15 @@ int bank_notes(const int price){
         }}
 
 int find_missing_number(const int n, const int arr[]){
-    int sum = 0;
+    int nn = 0;
 
     for(int a = 0; a < n; a++){
-        sum += arr[a];
+        nn += arr[a];
     }
 
-    int sum_now = (n * (n + 1)) / 2;
+    int nn_now = (n * (n + 1)) / 2;
 
-    return sum_now - sum;
+    return nn_now - nn;
     }
 
 int array_min(const int input_array[], const int array_size){
