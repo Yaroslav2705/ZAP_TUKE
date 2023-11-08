@@ -83,26 +83,26 @@ int array_min(const int input_array[], const int array_size){
     if(input_array == NULL){
         return -1;}
 
-    int min_value = input_array[0];
+    int min = input_array[0];
 
     for (int i = 1; i < array_size; i++){
-        if(input_array[i] < min_value){
-            min_value = input_array[i];
+        if(input_array[i] < min){
+            min = input_array[i];
             }}
-            return min_value;}
+            return min;}
 
 int array_max(const int input_array[], const int array_size){
     if(input_array == NULL){
         return -1;}
 
-    int max_value = input_array[0];
+    int max = input_array[0];
 
     for(int i = 1; i < array_size; i++){
-        if(input_array[i] > max_value){
-            max_value = input_array[i];
+        if(input_array[i] > max){
+            max = input_array[i];
             }
             }
-            return max_value;}
+            return max;}
 
 void podium(const int n, int arr[]){
      if( n % 3 == 0){
