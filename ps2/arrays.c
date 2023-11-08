@@ -10,6 +10,7 @@ int array_min(const int input_array[], const int array_size);
 int array_max(const int input_array[], const int array_size);
 void podium(const int n, int arr[]);
 int factorize_count(const int n);
+int unsigned long sum_squared(const int line);
 
 int main(){
 
@@ -133,3 +134,24 @@ int factorize_count(const int n){
             }
             return z;
             }
+
+int unsigned long sum_squared(const int line){
+    int N=line+1,i=0;
+        unsigned long j=0, l=0;
+        unsigned long n=0,d=0;
+
+ 
+
+    for (i = 0; i <N+1; i ++)
+    {
+    
+    for (j = 0, l = i, n = 1; j < i; j ++, l --, n = n * l / j)
+      if(i==N)
+      {
+        d=d+(n*n);
+        }
+   
+  } 
+
+  return d;
+}
