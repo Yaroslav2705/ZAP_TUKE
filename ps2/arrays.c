@@ -88,6 +88,7 @@ int array_min(const int input_array[], const int array_size){
 
     for (int i = 1; i < array_size; i++){
         if(input_array[i] < min){
+            
             min = input_array[i];
             }}
             return min;}
