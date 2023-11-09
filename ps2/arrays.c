@@ -13,21 +13,7 @@ int factorize_count(const int n);
 int unsigned long sum_squared(const int line);
 
 int main(){
-
-    int heights[3];
-
-    printf("N: ");
-    int n;
-    scanf("%d", &n);
-
-    podium(n, heights);
-    for (int i = 0; i < 3; i++){
-        printf("%d ", heights[i]);
-        }
-
-    printf("\n");
-
-       
+      
 
 return 0;
 
@@ -121,12 +107,14 @@ int array_max(const int input_array[], const int array_size){
             return max;}
 
 void podium(const int n, int arr[]){
-     int N = ceil(n/3);
-
+     int N = ceil(n/3); 
+        
      arr[0] = N;
-     arr[1] = n - N - (N - 1);
+     arr[1] = n - (N) - (N - 1);
      arr[2] = N - 1;
-}
+     
+     
+     }
 
 int factorize_count(const int n){
     int x = 2;
@@ -153,21 +141,17 @@ int factorize_count(const int n){
 
 int unsigned long sum_squared(const int line){
     int N=line+1,i=0;
-        unsigned long j=0, l=0;
-        unsigned long n=0,d=0;
-
- 
-
-    for (i = 0; i <N+1; i ++)
-    {
+    unsigned long a=0, b=0;
+    unsigned long c=0,e=0;
     
-    for (j = 0, l = i, n = 1; j < i; j ++, l --, n = n * l / j)
-      if(i==N)
-      {
-        d=d+(n*n);
-        }
-   
-  } 
+    for (i = 0; i <N+1; i ++){
 
-  return d;
-}
+        for (a = 0, b = i, c = 1; a < i; a ++, b --, c = c * b / a)
+            if(i==N){
+            e += (c * c);
+            }
+
+            }
+
+    return e;
+    }
