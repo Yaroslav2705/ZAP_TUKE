@@ -14,6 +14,20 @@ int unsigned long sum_squared(const int line);
 
 int main(){
 
+    int heights[3];
+
+    printf("N: ");
+    int n;
+    scanf("%d", &n);
+
+    podium(n, heights);
+    for (int i = 0; i < 3; i++){
+        printf("%d ", heights[i]);
+        }
+
+    printf("\n");
+
+       
 
 return 0;
 
@@ -107,11 +121,12 @@ int array_max(const int input_array[], const int array_size){
             return max;}
 
 void podium(const int n, int arr[]){
-     if( n % 3 == 0){
-     arr[0] = n/3;
-     arr[1] = n/3 + 1;
-     arr[2] = n/3 - 1;
-     }}
+     int N = ceil(n/3);
+
+     arr[0] = N;
+     arr[1] = n - N - (N - 1);
+     arr[2] = N - 1;
+}
 
 int factorize_count(const int n){
     int x = 2;
