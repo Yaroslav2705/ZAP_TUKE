@@ -109,9 +109,9 @@ int array_max(const int input_array[], const int array_size){
 void podium(const int n, int arr[]){
      int N = ceil(n/3); 
         
-     arr[0] = N;
-     arr[1] = n - (N) - (N - 1);
      arr[2] = N - 1;
+     arr[1] = n - (N) - (N - 1);
+     arr[0] = N;
      
      
      }
