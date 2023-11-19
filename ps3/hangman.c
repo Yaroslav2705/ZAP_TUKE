@@ -4,8 +4,8 @@
 #include "hangman.h"
 #include <string.h>
 
-int is_word_guessed(const char secret[], const char letters_guessed[]);
-void get_guessed_word(const char secret[], const char letters_guessed[], char guessed_word[]);
+//int is_word_guessed(const char secret[], const char letters_guessed[]);
+//void get_guessed_word(const char secret[], const char letters_guessed[], char guessed_word[]);
 
 int get_word(char secret[]){
     // check if file exists first and is readable
