@@ -78,3 +78,23 @@ void get_guessed_word(const char secret[], const char letters_guessed[], char gu
     }
     guessed_word[strlen(secret)] = '\0';}
 
+void get_available_letters(const char letters_guessed[], char available_letters[]) {
+    int a_size = 26;
+    for (int i = 0; i < a_size; i++) {
+        available_letters[i] = 'a' + i;
+    }
+    available_letters[a_size] = '\0'; 
+
+    int a = strlen(letters_guessed);
+    int i;
+    for (i = 0; i < a; ++i) {
+        int j;
+        for (j = 0; j < a_size; ++j) {
+            if (letters_guessed[i] == available_letters[j]) {
+                int k;
+                for (k = j; k < a_size; ++k) {
+                    available_letters[k] = available_letters[k + 1];
+                }
+                --a_size; 
+                --j; 
+                }}}}
