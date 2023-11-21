@@ -3,6 +3,8 @@
 #include <sys/stat.h>
 #include "hangman.h"
 #include <string.h>
+#include <ctype.h>
+#include <time.h>
 
 //int is_word_guessed(const char secret[], const char letters_guessed[]);
 //void get_guessed_word(const char secret[], const char letters_guessed[], char guessed_word[]);
@@ -98,3 +100,50 @@ void get_available_letters(const char letters_guessed[], char available_letters[
                 --a_size; 
                 --j; 
                 }}}}
+
+void hangman(const char secret[]) {
+    char letters_guessed[26] = "";
+    int tries_left = 6; // or any other desired value
+
+    printf("Welcome to Hangman!\n");
+    printf("The word has %zu letters.\n", strlen(secret));
+
+    while (tries_left > 0 && !is_word_guessed(secret, letters_guessed)) {
+        char guessed_word[100], available_letters[27];
+        get_guessed_word(secret, letters_guessed, guessed_word);
+        get_available_letters(letters_guessed, available_letters);
+
+        printf("Current word: %s\n", guessed_word);
+        printf("Available letters: %s\n", available_letters);
+        printf("Tries left: %d\n", tries_left);
+
+        char guess;
+        printf("Enter a letter: ");
+        scanf(" %c", &guess);
+
+        guess = tolower(guess);
+
+        if (isalpha(guess) && strchr(letters_guessed, guess) == NULL) {
+            letters_guessed[strlen(letters_guessed)] = guess;
+            letters_guessed[strlen(letters_guessed)] = '\0';
+
+            if (strchr(secret, guess)) {
+                printf("Good guess!\n");
+            } else {
+                printf("Oops! That letter is not in the word.\n");
+                tries_left--;
+            }
+        } else {
+            printf("Invalid input or letter already guessed. Please try again.\n");
+        }
+    }
+
+    char guessed_word[100];
+    get_guessed_word(secret, letters_guessed, guessed_word);
+
+    if (is_word_guessed(secret, letters_guessed)) {
+        printf("Congratulations! You guessed the word: %s\n", secret);
+    } else {
+        printf("Sorry, you ran out of tries. The word was: %s\n", secret);
+    }
+}
