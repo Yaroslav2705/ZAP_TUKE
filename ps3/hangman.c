@@ -147,3 +147,13 @@ void hangman(const char secret[]) {
         printf("Sorry, you ran out of tries. The word was: %s\n", secret);
     }
 }
+
+
+//int main(){
+  //  char secret[100];
+    //    get_word(secret);
+      //      hangman(secret);
+
+//            return 0;
+
+//          }
