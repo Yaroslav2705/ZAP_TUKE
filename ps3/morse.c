@@ -74,5 +74,10 @@ void text_to_morse(const char text[], char output[]){
             strcat(output, " ");
         }
     }
+	size_t l = strlen(output);
+    if (l > 0 && output[l - 1] == ' ') {
+        output[l - 1] = '\0';
+    }
+
 }
 
