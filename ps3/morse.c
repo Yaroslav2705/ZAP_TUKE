@@ -47,37 +47,29 @@ void text_to_morse(const char text[], char output[]){
     }
 }
 
-	void text_to_morse(const char text[], char output[]) {
-    const char *alphabet_morse[] = { ".-", "-...", "-.-.", "-..", ".", "..-.", "--.", "....", "..", ".---",
-                                 "-.-", ".-..", "--", "-.", "---", ".--.", "--.-", ".-.", "...", "-",
-                                 "..-", "...-", ".--", "-..-", "-.--", "--..",
-                                 "-----", ".----", "..---", "...--", "....-", ".....",
-                                 "-....", "--...", "---..", "----." };
+void morse_to_text(const char morse[], char output[]) {
+    const char *alphabet_morse[] = {".-", "-...", "-.-.", "-..", ".", "..-.", "--.", "....", "..", ".---",
+                                    "-.-", ".-..", "--", "-.", "---", ".--.", "--.-", ".-.", "...", "-",
+                                    "..-", "...-", ".--", "-..-", "-.--", "--.."};
 
-    output[0] = '\0';
+    int a = 0;
+    int b = 0;
 
-    for (size_t a = 0; i < strlen(text); i++) {
-        char c = text[i];
-        const char *symb = NULL;
-
-        if (isalpha(c)) {
-            symb = alphabet_morse[toupper(c) - 'A'];
-        } else if (isdigit(c)) {
-            symb = alphabet_morse[c - '0' + 26];
-        } else if (c == ' ') {
-            strcat(output, " ");
-            continue;
+    while (morse[b] != '\0') {
+        if (morse[b] == ' ') {
+            output[a++] = ' ';
+        } else {
+            for (int i = 0; i < 26; i++) {
+                if (strcmp(alphabet_morse[i], morse + b) == 0) {
+                    output[a++] = 'A' + i;
+                    b += strlen(alphabet_morse[i]) - 1;
+                    break;
+                }
+            }
         }
 
-        if (symb) {
-            strcat(output, symb);
-            strcat(output, " ");
-        }
-    }
-	size_t l = strlen(output);
-    if (l > 0 && output[l - 1] == ' ') {
-        output[l - 1] = '\0';
+        b++;
     }
 
+    output[a] = '\0';
 }
-
