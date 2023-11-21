@@ -58,11 +58,11 @@ void morse_to_text(const char morse[], char output[]) {
     while (morse[b] != '\0') {
         if (morse[b] == ' ') {
             output[a++] = ' ';
-            b++; // пропускаем пробел в строке Morse
+            b++; 
         } else {
             for (int i = 0; i < 26; i++) {
                 if (strcmp(alphabet_morse[i], morse + b) == 0) {
-                    output[a++] = 'a' + i; // используем строчные буквы
+                    output[a++] = 'a' + i; 
                     b += strlen(alphabet_morse[i]);
                     break;
                 }
