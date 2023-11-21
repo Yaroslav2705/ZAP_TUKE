@@ -73,3 +73,20 @@ void morse_to_text(const char morse[], char output[]) {
 
     output[a] = '\0';
 }
+
+int is_morse_code_valid(const char morse[]) {
+    while (*morse != '\0') {
+        if (*morse == ' ' || *morse == '\0') {
+            ++morse; 
+        } else if (*morse != '.' && *morse != '-') {
+            return 0; 
+        }
+
+       
+        while (*morse != ' ' && *morse != '\0' && (*morse == '.' || *morse == '-')) {
+            ++morse;
+        }
+    }
+
+    return 1; 
+}
