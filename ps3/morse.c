@@ -47,4 +47,32 @@ void text_to_morse(const char text[], char output[]){
     }
 }
 
+	void text_to_morse(const char text[], char output[]) {
+    const char *alphabet_morse[] = { ".-", "-...", "-.-.", "-..", ".", "..-.", "--.", "....", "..", ".---",
+                                 "-.-", ".-..", "--", "-.", "---", ".--.", "--.-", ".-.", "...", "-",
+                                 "..-", "...-", ".--", "-..-", "-.--", "--..",
+                                 "-----", ".----", "..---", "...--", "....-", ".....",
+                                 "-....", "--...", "---..", "----." };
+
+    output[0] = '\0';
+
+    for (size_t a = 0; i < strlen(text); i++) {
+        char c = text[i];
+        const char *symb = NULL;
+
+        if (isalpha(c)) {
+            symb = alphabet_morse[toupper(c) - 'A'];
+        } else if (isdigit(c)) {
+            symb = alphabet_morse[c - '0' + 26];
+        } else if (c == ' ') {
+            strcat(output, " ");
+            continue;
+        }
+
+        if (symb) {
+            strcat(output, symb);
+            strcat(output, " ");
+        }
+    }
+}
 
