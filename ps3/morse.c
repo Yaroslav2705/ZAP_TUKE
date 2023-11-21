@@ -58,32 +58,33 @@ void morse_to_text(const char morse[], char output[]) {
     while (morse[b] != '\0') {
         if (morse[b] == ' ') {
             output[a++] = ' ';
+            b++; // пропускаем пробел в строке Morse
         } else {
             for (int i = 0; i < 26; i++) {
                 if (strcmp(alphabet_morse[i], morse + b) == 0) {
-                    output[a++] = 'A' + i;
-                    b += strlen(alphabet_morse[i]) - 1;
+                    output[a++] = 'a' + i; // используем строчные буквы
+                    b += strlen(alphabet_morse[i]);
                     break;
                 }
             }
         }
-
-        b++;
     }
 
     output[a] = '\0';
 }
 
 int is_morse_code_valid(const char morse[]) {
+    int a(char b) {
+    return (b == '.' || b == '-');
+}
     while (*morse != '\0') {
         if (*morse == ' ' || *morse == '\0') {
             ++morse; 
-        } else if (*morse != '.' && *morse != '-') {
+        } else if (!a(*morse)) {
             return 0; 
         }
 
-       
-        while (*morse != ' ' && *morse != '\0' && (*morse == '.' || *morse == '-')) {
+        while (*morse != ' ' && *morse != '\0' && a(*morse)) {
             ++morse;
         }
     }
