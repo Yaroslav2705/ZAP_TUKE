@@ -149,11 +149,9 @@ void hangman(const char secret[]) {
 }
 
 
-//int main(){
-  //  char secret[100];
-    //    get_word(secret);
-      //      hangman(secret);
+int main(){
+    hangman(popa);
 
-//            return 0;
+    return 0;
 
-//      }
+    }
