@@ -81,19 +81,59 @@ void morse_to_text(const char morse[], char output[]) {
 }
 
 int is_morse_code_valid(const char morse[]) {
-    int a(char b) {
-        return (b == '.' || b == '-');
+
+    int is_valid_morse_char(char morseChar) {
+        return (morseChar == '.' || morseChar == '-' || morseChar == ' ');
     }
-    while (*morse != '\0') {
-        if (*morse == ' ' || *morse == '\0') {
-            ++morse;
-        } else if (!a(*morse)) {
+
+    const char *morseSet[] = {".-", "-...", "-.-.", "-..", ".", "..-.", "--.", "....", "..", ".---",
+                              "-.-", ".-..", "--", "-.", "---", ".--.", "--.-", ".-.", "...", "-",
+                              "..-", "...-", ".--", "-..-", "-.--", "--.."};
+
+    const char *digitMorseSet[] = {"-----", ".----", "..---", "...--", "....-", ".....", "-....", "--...", "---..", "----."};
+
+    // Копируем входную строку во временный буфер
+    char morseCopy[strlen(morse) + 1];
+    strcpy(morseCopy, morse);
+
+    size_t length = strlen(morseCopy);
+
+    for (size_t i = 0; i < length; ++i) {
+        if (!is_valid_morse_char(morseCopy[i])) {
+            // Если найден невалидный символ, возвращаем 0
+            return 0;
+        }
+    }
+
+    // Разбиваем код Морзе на слова
+    const char *delimiter = " ";
+    char *token = strtok(morseCopy, delimiter);
+
+    while (token != NULL) {
+        int validWord = 0;
+
+        // Проверяем буквы
+        for (int index = 0; index < 26; index++) {
+            if (strcmp(token, morseSet[index]) == 0) {
+                validWord = 1;
+                break;
+            }
+        }
+
+        // Проверяем цифры
+        for (int digit = 0; digit < 10; digit++) {
+            if (strcmp(token, digitMorseSet[digit]) == 0) {
+                validWord = 1;
+                break;
+            }
+        }
+
+        // Если хотя бы одно слово невалидное, возвращаем 0
+        if (!validWord) {
             return 0;
         }
 
-        while (*morse != ' ' && *morse != '\0' && a(*morse)) {
-            ++morse;
-        }
+        token = strtok(NULL, delimiter);
     }
 
     return 1;
