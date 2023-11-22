@@ -146,12 +146,4 @@ void hangman(const char secret[]) {
     } else {
         printf("Sorry, you ran out of tries. The word was: %s\n", secret);
     }
-}
-
-
-int main(){
-    hangman(popa);
-
-    return 0;
-
     }
