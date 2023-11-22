@@ -49,6 +49,7 @@ void text_to_morse(const char text[], char output[]){
 
 void morse_to_text(const char morse[], char output[]) {
     const char *plotkin[] = {".-", "-...", "-.-.", "-..", ".", "..-.", "--.", "....", "..", ".---", "-.-", ".-..", "--", "-.", "---", ".--.", "--.-", ".-.", "...", "-", "..-", "...-", ".--", "-..-", "-.--", "--.."};
+    const char *polp[] = {"-----", ".----", "..---", "...--", "....-", ".....", "-....", "--...", "---..", "----."};
 
     char plotkinc[strlen(morse) + 1];
     strcpy(plotkinc, morse);
@@ -57,16 +58,26 @@ void morse_to_text(const char morse[], char output[]) {
     char *plotkint = strtok(plotkinc, plotkinr);
     int plotkinx = 0;
 
-    while (plotkint != NULL) {
+    do{
         for (int kak = 0; kak < 26; kak++) {
             if (strcmp(plotkint, plotkin[kak]) == 0) {
                 output[plotkinx++] = 'A' + kak;
                 break;
             }
         }
+
+        for(int plp = 0; plp < 10; plp++){
+            if(strcmp(plotkint, polp[plp]) == 0){
+                output[plotkinx++] = '0' + plp;
+                break;
+            }
+        }
+
         plotkint = strtok(NULL, plotkinr);
-    }
+    } while (plotkint != NULL);
+
     output[plotkinx] = '\0';
+
 }
 
 int is_morse_code_valid(const char morse[]) {
