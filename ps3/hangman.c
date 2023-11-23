@@ -102,51 +102,55 @@ void get_available_letters(const char letters_guessed[], char available_letters[
                 }}}}
 
 void hangman(const char secret[]) {
-    int polodyak_g = 8;  // Fixed number of guesses
-    char polodyak_c[26] = {'\0'};
-    char polodyak_w[21]; // Assuming the maximum word length is 20
-
     printf("Welcome to the game, Hangman!\n");
-    printf("I am thinking of a word that is %lu letters long.\n", strlen(secret));
-    printf("-------------\n");
+    int word_length = strlen(secret);
+    printf("I am thinking of a word that is %d letters long.\n", word_length);
 
-    while (polodyak_g > 0) {
-        printf("You have %d guesses left.\n", polodyak_g);
+    int max_attempts = 8;
+    int attempts_left = max_attempts;
 
-        // Display available letters
-        char polodyak_l[27];
-        get_available_letters(polodyak_c, polodyak_l);
-        printf("Available letters: %s\n", polodyak_l);
+    char letters_guessed[27] = "";
+    char guessed_word[word_length + 1];
+    char available_letters[27];
 
-        // Prompt user for a guess
-        char polodyak[3]; // Assuming the user will enter a single letter or the entire word
+    get_available_letters(letters_guessed, available_letters);
+
+    while (attempts_left > 0) {
+        printf("-------------\n");
+        printf("You have %d guesses left.\n", attempts_left);
+        printf("Available letters: %s\n", available_letters);
+
+        char guess[2];
         printf("Please guess a letter: ");
-        scanf("%2s", polodyak);  // Limit input to 2 characters (1 letter + null terminator)
+        scanf("%s", guess);
 
-        // Check if the input is a single letter or the entire word
-        if (strlen(polodyak) == 1 && isalpha(polodyak[0])) {
-            char letter = tolower(polodyak[0]);
+        if (strlen(guess) == 1 && isalpha(guess[0])) {
+            guess[0] = tolower(guess[0]);
 
-            // Check if the letter has already been guessed
-            if (strchr(polodyak_c, letter) != NULL) {
-                printf("Oops! You've already guessed that letter: %s\n", polodyak_w);
-                continue;
-            }
-
-            // Update the guessed word
-            polodyak_c[strlen(polodyak_c)] = letter;
-            get_guessed_word(secret, polodyak_c, polodyak_w);
-
-            // Check if the letter is in the secret word
-            if (is_word_guessed(secret, polodyak_c)) {
-                printf("Congratulations, you won!\n");
-                return;
+            if (strchr(letters_guessed, guess[0]) != NULL) {
+                printf("Oops! You've already guessed that letter: %s\n", guessed_word);
             } else {
-                printf("Good guess: %s\n", polodyak_w);
+                strcat(letters_guessed, guess);
+
+                if (is_word_guessed(secret, letters_guessed)) {
+                    get_guessed_word(secret, letters_guessed, guessed_word);
+                    printf("Congratulations, you won!\n");
+                    return;
+                } else if (strchr(secret, guess[0]) != NULL) {
+                    printf("Good guess: ");
+                    get_guessed_word(secret, letters_guessed, guessed_word);
+                    printf("%s\n", guessed_word);
+                } else {
+                    printf("Oops! That letter is not in my word: ");
+                    attempts_left--;
+                    get_guessed_word(secret, letters_guessed, guessed_word);
+                    printf("%s\n", guessed_word);
+                }
+
+                get_available_letters(letters_guessed, available_letters);
             }
-        } else if (strlen(polodyak) == strlen(secret) && isalpha(polodyak[0])) {
-            // Check if the entire word is guessed
-            if (strcmp(polodyak, secret) == 0) {
+        } else if (strlen(guess) == word_length && isalpha(guess[0])) {
+            if (strcmp(secret, guess) == 0) {
                 printf("Congratulations, you won!\n");
                 return;
             } else {
@@ -154,13 +158,7 @@ void hangman(const char secret[]) {
                 return;
             }
         } else {
-            printf("Oops! '%s' is not a valid letter: %s\n", polodyak, polodyak_w);
-            continue;  // Skip the rest of the loop if an invalid character is entered
-        }
-
-        // Decrement the number of guesses only if the guessed letter is incorrect
-        if (!is_word_guessed(secret, polodyak_c)) {
-            polodyak_g--;
+            printf("Oops! '%s' is not a valid letter: %s\n", guess, guessed_word);
         }
     }
 
