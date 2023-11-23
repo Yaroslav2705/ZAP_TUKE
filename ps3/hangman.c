@@ -110,7 +110,7 @@ void hangman(const char secret[]) {
     int attempts_left = max_attempts;
 
     char letters_guessed[27] = "";
-    char guessed_word[word_length + 1];
+    char guessed_word[word_length + 1];  // Add one for null terminator
     char available_letters[27];
 
     get_available_letters(letters_guessed, available_letters);
