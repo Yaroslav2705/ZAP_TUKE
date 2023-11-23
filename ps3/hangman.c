@@ -39,53 +39,56 @@ int get_word(char secret[]){
 }
 
 int is_word_guessed(const char secret[], const char letters_guessed[]){
-        int a;
-        int sec = strlen(secret);
-        for (a = 0; a < sec; a++){
-            int c = 0;
-            int b;
-            int let = strlen(letters_guessed);
-            for (b = 0; b < let; b++){
-                if(letters_guessed[b] == secret[a]){
-                    c = 1;
-                    break;
-                }
-            }
-            if(!c){
-                return 0;
-            }
-        }
-
-        return 1;
-}
-
-void get_guessed_word(const char secret[], const char letters_guessed[], char guessed_word[]){
     int a;
     int sec = strlen(secret);
-    for(a = 0; a < sec; a++){
+    for (a = 0; a < sec; a++){
         int c = 0;
         int b;
         int let = strlen(letters_guessed);
-        for(b = 0; b < let; b++){
+        for (b = 0; b < let; b++){
             if(letters_guessed[b] == secret[a]){
                 c = 1;
                 break;
             }
         }
-        if(c){
-            guessed_word[a] = secret[a];
-        } else {
-            guessed_word[a] = '_';
+        if(!c){
+            return 0;
         }
     }
-    guessed_word[strlen(secret)] = '\0';}
+
+    return 1;
+}
+
+void get_guessed_word(const char secret[], const char letters_guessed[], char guessed_word[]) {
+    int sec = strlen(secret);
+    int a, b;
+    for (a = 0, b = 0; a < sec; a++, b += 2) {
+        int c = 0;
+        int let = strlen(letters_guessed);
+        for (int k = 0; k < let; k++) {
+            if (letters_guessed[k] == secret[a]) {
+                c = 1;
+                break;
+            }
+        }
+        if (c) {
+            guessed_word[b] = secret[a];
+            guessed_word[b + 1] = ' ';
+        } else {
+            guessed_word[b] = '_';
+            guessed_word[b + 1] = ' ';
+        }
+    }
+    guessed_word[b] = '\0';
+}
+
 
 void get_available_letters(const char letters_guessed[], char available_letters[]) {
     int a_size = 26;
     for (int i = 0; i < a_size; i++) {
         available_letters[i] = 'a' + i;
     }
-    available_letters[a_size] = '\0'; 
+    available_letters[a_size] = '\0';
 
     int a = strlen(letters_guessed);
     int i;
@@ -97,61 +100,62 @@ void get_available_letters(const char letters_guessed[], char available_letters[
                 for (k = j; k < a_size; ++k) {
                     available_letters[k] = available_letters[k + 1];
                 }
-                --a_size; 
-                --j; 
-                }}}}
+                --a_size;
+                --j;
+            }}}}
 
 void hangman(const char secret[]) {
     printf("Welcome to the game, Hangman!\n");
-    int word_length = strlen(secret);
-    printf("I am thinking of a word that is %d letters long.\n", word_length);
+    int ordik = strlen(secret);
+    printf("I am thinking of a word that is %d letters long.\n", ordik);
 
-    int max_attempts = 8;
-    int attempts_left = max_attempts;
+    int axim = 8;
+    int tampl = axim;
 
-    char letters_guessed[27] = "";
-    char guessed_word[word_length + 1];  // Add one for null terminator
-    char available_letters[27];
+    char podolyak_g[27] = "";
+    char podolyak_w[ordik * 2 + 1];  // Удвоенная длина для пробелов и один для завершающего символа
+    char podolyak_l[27];
 
-    get_available_letters(letters_guessed, available_letters);
+    get_available_letters(podolyak_g, podolyak_l);
 
-    while (attempts_left > 0) {
+    while (tampl > 0) {
         printf("-------------\n");
-        printf("You have %d guesses left.\n", attempts_left);
-        printf("Available letters: %s\n", available_letters);
+        printf("You have %d guesses left.\n", tampl);
+        printf("Available letters: %s\n", podolyak_l);
 
-        char guess[2];
+        char podolyak[2];
         printf("Please guess a letter: ");
-        scanf("%s", guess);
+        scanf("%s", podolyak);
 
-        if (strlen(guess) == 1 && isalpha(guess[0])) {
-            guess[0] = tolower(guess[0]);
+        if (strlen(podolyak) == 1 && isalpha(podolyak[0])) {
+            podolyak[0] = tolower(podolyak[0]);
 
-            if (strchr(letters_guessed, guess[0]) != NULL) {
-                printf("Oops! You've already guessed that letter: %s\n", guessed_word);
+            if (strchr(podolyak_g, podolyak[0]) != NULL) {
+                printf("Oops! You've already guessed that letter: ");
             } else {
-                strcat(letters_guessed, guess);
+                strcat(podolyak_g, podolyak);
 
-                if (is_word_guessed(secret, letters_guessed)) {
-                    get_guessed_word(secret, letters_guessed, guessed_word);
-                    printf("Good guess: %s\n", guessed_word);
+                if (is_word_guessed(secret, podolyak_g)) {
+                    get_guessed_word(secret, podolyak_g, podolyak_w);
+                    printf("Good guess: %s\n", podolyak_w);
+                    printf("-------------\n");
                     printf("Congratulations, you won!\n");
                     return;
-                } else if (strchr(secret, guess[0]) != NULL) {
+                } else if (strchr(secret, podolyak[0]) != NULL) {
                     printf("Good guess: ");
-                    get_guessed_word(secret, letters_guessed, guessed_word);
-                    printf("%s\n", guessed_word);
+                    get_guessed_word(secret, podolyak_g, podolyak_w);
+                    printf("%s\n", podolyak_w);
                 } else {
                     printf("Oops! That letter is not in my word: ");
-                    attempts_left--;
-                    get_guessed_word(secret, letters_guessed, guessed_word);
-                    printf("%s\n", guessed_word);
+                    tampl--;
+                    get_guessed_word(secret, podolyak_g, podolyak_w);
+                    printf("%s\n", podolyak_w);
                 }
 
-                get_available_letters(letters_guessed, available_letters);
+                get_available_letters(podolyak_g, podolyak_l);
             }
-        } else if (strlen(guess) == word_length && isalpha(guess[0])) {
-            if (strcmp(secret, guess) == 0) {
+        } else if (strlen(podolyak) == ordik && isalpha(podolyak[0])) {
+            if (strcmp(secret, podolyak) == 0) {
                 printf("Congratulations, you won!\n");
                 return;
             } else {
@@ -159,9 +163,11 @@ void hangman(const char secret[]) {
                 return;
             }
         } else {
-            printf("Oops! '%s' is not a valid letter: %s\n", guess, guessed_word);
-        }
-    }
+            printf("Oops! '%s' is not a valid letter: ", podolyak);
+
+        get_guessed_word(secret, podolyak_g, podolyak_w);
+        printf("%s\n", podolyak_w);
+    }}
 
     printf("Sorry, you ran out of guesses. The word was %s.\n", secret);
 }
