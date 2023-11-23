@@ -59,28 +59,26 @@ int is_word_guessed(const char secret[], const char letters_guessed[]){
     return 1;
 }
 
-void get_guessed_word(const char secret[], const char letters_guessed[], char guessed_word[]) {
+void get_guessed_word(const char secret[], const char letters_guessed[], char guessed_word[]){
+    int a;
     int sec = strlen(secret);
-    int a, b;
-    for (a = 0, b = 0; a < sec; a++, b += 2) {
+    for(a = 0; a < sec; a++){
         int c = 0;
+        int b;
         int let = strlen(letters_guessed);
-        for (int k = 0; k < let; k++) {
-            if (letters_guessed[k] == secret[a]) {
+        for(b = 0; b < let; b++){
+            if(letters_guessed[b] == secret[a]){
                 c = 1;
                 break;
             }
         }
-        if (c) {
-            guessed_word[b] = secret[a];
-            //guessed_word[b + 1] = ' ';
+        if(c){
+            guessed_word[a] = secret[a];
         } else {
-            guessed_word[b] = '_';
-            //guessed_word[b + 1] = ' ';
+            guessed_word[a] = '_';
         }
     }
-    guessed_word[b] = '\0';
-}
+    guessed_word[strlen(secret)] = '\0';}
 
 
 void get_available_letters(const char letters_guessed[], char available_letters[]) {
