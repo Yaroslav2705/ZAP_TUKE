@@ -135,7 +135,10 @@ void hangman(const char secret[]) {
                     if (podolyak_w[i] == '\0') {
                         break;
                     }
-                    printf("%c ", podolyak_w[i]);
+                    if (i > 0) {
+                        printf(" ");
+                    }
+                    printf("%c", podolyak_w[i]);
                 }
                 printf("\n");
             } else {
@@ -148,7 +151,10 @@ void hangman(const char secret[]) {
                         if (podolyak_w[i] == '\0') {
                             break;
                         }
-                        printf("%c ", podolyak_w[i]);
+                        if (i > 0) {
+                            printf(" ");
+                        }
+                        printf("%c", podolyak_w[i]);
                     }
                     printf("\n");
                     printf("-------------\n");
@@ -161,7 +167,10 @@ void hangman(const char secret[]) {
                         if (podolyak_w[i] == '\0') {
                             break;
                         }
-                        printf("%c ", podolyak_w[i]);
+                        if (i > 0) {
+                            printf(" ");
+                        }
+                        printf("%c", podolyak_w[i]);
                     }
                     printf("\n");
                 } else {
@@ -172,7 +181,10 @@ void hangman(const char secret[]) {
                         if (podolyak_w[i] == '\0') {
                             break;
                         }
-                        printf("%c ", podolyak_w[i]);
+                        if (i > 0) {
+                            printf(" ");
+                        }
+                        printf("%c", podolyak_w[i]);
                     }
                     printf("\n");
                 }
@@ -194,7 +206,10 @@ void hangman(const char secret[]) {
                 if (podolyak_w[i] == '\0') {
                     break;
                 }
-                printf("%c ", podolyak_w[i]);
+                if (i > 0) {
+                    printf(" ");
+                }
+                printf("%c", podolyak_w[i]);
             }
             printf("\n");
         }
