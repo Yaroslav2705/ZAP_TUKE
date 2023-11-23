@@ -82,58 +82,58 @@ void morse_to_text(const char morse[], char output[]) {
 
 int is_morse_code_valid(const char morse[]) {
 
-    int is_valid_morse_char(char morseChar) {
-        return (morseChar == '.' || morseChar == '-' || morseChar == ' ');
+    int prank(char chine) {
+        return (chine == '.' || chine == '-' || chine == ' ');
     }
 
-    const char *morseSet[] = {".-", "-...", "-.-.", "-..", ".", "..-.", "--.", "....", "..", ".---",
+    const char *rolly[] = {".-", "-...", "-.-.", "-..", ".", "..-.", "--.", "....", "..", ".---",
                               "-.-", ".-..", "--", "-.", "---", ".--.", "--.-", ".-.", "...", "-",
                               "..-", "...-", ".--", "-..-", "-.--", "--.."};
 
-    const char *digitMorseSet[] = {"-----", ".----", "..---", "...--", "....-", ".....", "-....", "--...", "---..", "----."};
+    const char *mark[] = {"-----", ".----", "..---", "...--", "....-", ".....", "-....", "--...", "---..", "----."};
 
     // Копируем входную строку во временный буфер
-    char morseCopy[strlen(morse) + 1];
-    strcpy(morseCopy, morse);
+    char faxcopy[strlen(morse) + 1];
+    strcpy(faxcopy, morse);
 
-    size_t length = strlen(morseCopy);
+    size_t svo = strlen(faxcopy);
 
-    for (size_t i = 0; i < length; ++i) {
-        if (!is_valid_morse_char(morseCopy[i])) {
+    for (size_t i = 0; i < svo; ++i) {
+        if (!prank(faxcopy[i])) {
             // Если найден невалидный символ, возвращаем 0
             return 0;
         }
     }
 
     // Разбиваем код Морзе на слова
-    const char *delimiter = " ";
-    char *token = strtok(morseCopy, delimiter);
+    const char *probel = " ";
+    char *bober = strtok(faxcopy, probel);
 
-    while (token != NULL) {
-        int validWord = 0;
+    while (bober != NULL) {
+        int pay = 0;
 
         // Проверяем буквы
-        for (int index = 0; index < 26; index++) {
-            if (strcmp(token, morseSet[index]) == 0) {
-                validWord = 1;
+        for (int coder = 0; coder < 26; coder++) {
+            if (strcmp(bober, rolly[coder]) == 0) {
+                pay = 1;
                 break;
             }
         }
 
         // Проверяем цифры
-        for (int digit = 0; digit < 10; digit++) {
-            if (strcmp(token, digitMorseSet[digit]) == 0) {
-                validWord = 1;
+        for (int tiger = 0; tiger < 10; tiger++) {
+            if (strcmp(bober, mark[tiger]) == 0) {
+                pay = 1;
                 break;
             }
         }
 
         // Если хотя бы одно слово невалидное, возвращаем 0
-        if (!validWord) {
+        if (!pay) {
             return 0;
         }
 
-        token = strtok(NULL, delimiter);
+        bober = strtok(NULL, probel);
     }
 
     return 1;
