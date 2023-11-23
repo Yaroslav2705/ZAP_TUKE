@@ -134,6 +134,7 @@ void hangman(const char secret[]) {
 
                 if (is_word_guessed(secret, letters_guessed)) {
                     get_guessed_word(secret, letters_guessed, guessed_word);
+                    printf("Good guess: %s\n", guessed_word);
                     printf("Congratulations, you won!\n");
                     return;
                 } else if (strchr(secret, guess[0]) != NULL) {
