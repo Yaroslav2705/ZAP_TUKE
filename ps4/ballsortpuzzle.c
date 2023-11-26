@@ -76,7 +76,8 @@ void down_possible(const int rows, const int columns, char field[rows][columns],
     // Find the first symbol in the fromColumn (if any)
     int fromRow = -1;
     char symbolToMove = ' ';
-    for (int i = 0; i < rows; ++i) {
+    int i;
+    for ( i = 0; i < rows; ++i) {
         if (field[i][fromColumn] != ' ') {
             if (symbolToMove == ' ') {
                 symbolToMove = field[i][fromColumn];
@@ -93,18 +94,24 @@ void down_possible(const int rows, const int columns, char field[rows][columns],
     }
 
     // Find the first empty cell in the toColumn (if any)
-    int toRow = -1;
-    for (int i = rows - 1; i >= 0; --i) {
-        if (field[i][toColumn] == ' ') {
-            toRow = i;
-            break;
-        }
-    }
+    //toRow = -1;
+    for (int i = 0; i < rows - 1; i++) {
+        if (field[i][toColumn - 1] == ' ' && field[i+1][toColumn - 1] == symbolToMove) {
+            field[i][toColumn - 1] = symbolToMove;
+
+           
+        
+    
+    
+   
 
     // Perform the symbol movement
-    field[toRow][toColumn] = field[fromRow][fromColumn];
-    field[fromRow][fromColumn] = ' ';
-}
+    field[i][fromColumn] = ' ';   //field[fromRow][fromColumn];
+    //field[fromRow][fromColumn] = ' ';
+
+    break;
+}}}
+
 
 
 
@@ -207,8 +214,8 @@ void ball_sort_puzzle() {
 }*/
 
 
-int main() {
+/*int main() {
     ball_sort_puzzle();
 
     return 0;
-}
+}*/
