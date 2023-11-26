@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <time.h>
 #include <stdbool.h>
-#include "ballsortpuzzle.h"
+//#include <adsprop.h>
 
 // Функция для вывода игрового поля
 void print_field(const int rows, const int columns, char field[rows][columns]) {
@@ -20,7 +20,6 @@ void print_field(const int rows, const int columns, char field[rows][columns]) {
     }
     printf("\n");
 }
-
 
 // Функция для генерации игрового поля
 void generator(const int rows, const int columns, char field[rows][columns]) {
@@ -66,53 +65,115 @@ void generator(const int rows, const int columns, char field[rows][columns]) {
     }
 }
 
-void down_possible(const int rows, const int columns, char field[rows][columns], int fromColumn, int toColumn) {
-    // Check that columns are within bounds
+/*void move_symbol(const int rows, const int columns, char field[rows][columns], int fromRow, int fromColumn, int toRow, int toColumn) {
+    char symbol = field[fromRow][fromColumn];
+    field[toRow][toColumn] = symbol;
+    field[fromRow][fromColumn] = ' ';
+}*/
+
+
+
+
+// Функция для возможности перемещения вниз
+/*void down_possible(const int rows, const int columns, char field[rows][columns], int fromColumn, int toColumn) {
     if (fromColumn < 0 || fromColumn >= columns || toColumn < 0 || toColumn >= columns) {
+        printf("Invalid coordinates for movement.\n");
+        return;  // Возвращаем 0, чтобы указать, что перемещение не удалось
+    }
+
+    int fromRow = -1, toRow = -1;
+    for (int i = 0; i < rows; ++i) {
+        if (field[i][fromColumn] != ' ' && fromRow == -1) {
+            fromRow = i;
+            break;  // Stop at the topmost symbol
+        }
+    }
+
+    for (int i = rows - 1; i >= 0; --i) {
+        if (field[i][toColumn] == ' ' && toRow == -1) {
+            toRow = i;
+        }
+
+        if (toRow != -1) {
+            break;
+        }
+    }
+
+    if (fromRow == -1 || toRow == -1) {
+        printf("No symbol to move or invalid destination.\n");
+        return;  // Возвращаем 0, чтобы указать, что перемещение не удалось
+    }
+
+    // Вызываем функцию для перемещения символа
+    //move_symbol(rows, columns, field, fromRow, fromColumn, toRow, toColumn);
+
+    char symbol = field[fromRow][fromColumn];
+    field[toRow][toColumn] = symbol;
+    field[fromRow][fromColumn] = ' ';
+
+    //return 1;// Возвращаем 1, чтобы указать, что перемещение прошло успешно
+}*/
+
+
+void down_possible(const int rows, const int columns, char field[rows][columns], int x, int y) {
+    // Шаг 1: Проверка границ массива
+    if (x < 0 || x >= columns || y < 0 || y >= columns) {
         printf("Invalid coordinates for movement.\n");
         return;
     }
 
-    // Find the first symbol in the fromColumn (if any)
-    int fromRow = -1;
-    char symbolToMove = ' ';
-    int i;
-    for ( i = 0; i < rows; ++i) {
-        if (field[i][fromColumn] != ' ') {
-            if (symbolToMove == ' ') {
-                symbolToMove = field[i][fromColumn];
-                fromRow = i;
-            }
-            // Note: We remove the check for different symbols here
-        }
-    }
-
-    // Check if a symbol is found for movement
-    if (fromRow == -1) {
-        printf("No symbol to move.\n");
+    // Шаг 2: Проверка, что x и y не совпадают
+    if (x == y) {
+        printf("Cannot move to the same column.\n");
         return;
     }
 
-    // Find the first empty cell in the toColumn (if any)
-    //toRow = -1;
-    for (int i = 0; i < rows - 1; i++) {
-        if (field[i][toColumn - 1] == ' ' && field[i+1][toColumn - 1] == symbolToMove) {
-            field[i][toColumn - 1] = symbolToMove;
+    int fromRow = -1, toRow = -1;
 
-           
-        
-    
-    
-   
+    // Шаг 3: Найти верхний непустой ряд в столбце x
+    for (int i = 0; i < rows; ++i) {
+        if (field[i][x] != ' ') {
+            fromRow = i;
+            break;
+        }
+    }
 
-    // Perform the symbol movement
-    field[i][fromColumn] = ' ';   //field[fromRow][fromColumn];
-    //field[fromRow][fromColumn] = ' ';
+    // Шаг 4: Найти нижний пустой ряд в столбце y
+    for (int i = rows - 1; i >= 0; --i) {
+        if (field[i][y] == ' ') {
+            toRow = i;
+            break;
+        }
+    }
 
-    break;
-}}}
+    // Шаг 5: Проверить, что найденные ряды корректны
+    if (fromRow == -1 || toRow == -1) {
+        printf("No symbol to move or invalid destination.\n");
+        return;
+    }
+
+    // Шаг 6: Проверить, что символ в столбце x совпадает с символом в столбце y (или y пустой) /*
+//(field[fromRow][x] != field[toRow -1][y] && field[toRow][y] == ' '){
+  //    printf("Cannot place different symbols together.\n");
+    //  return;
+   //
+
+    // Шаг 7: Переместить символ
+
+    if(field[fromRow][x] ==field[toRow + 1][y] || field[rows - 1][y] == ' '){
+
+    char symbol = field[fromRow][x];
+    field[toRow][y] = symbol;
+    field[fromRow][x] = ' ';
+    } else if(field[fromRow][x] != field[toRow -1][y]){
+        printf("Cannot place different symbols together.\n");
+        return;
+    }
 
 
+    // Если нужно вернуть какое-то значение, то можно использовать return
+    // Но по условию, функция void, поэтому просто завершаем функцию.
+}
 
 
 
@@ -128,18 +189,18 @@ bool check(const int rows, const int columns, char field[rows][columns]) {
 }
 
 void ball_sort_puzzle() {
-    const int rows = 4;
-    const int columns = 6;
-    char field[rows][columns];
+    const int ROWS = 4;
+    const int COLUMNS = 6;
+    char field[ROWS][COLUMNS];
 
     // Генерация начального игрового поля
-    generator(rows, columns, field);
+    generator(ROWS, COLUMNS, field);
 
     // Игровой цикл
     int continueGame = 1;
     while (continueGame) {
         // Вывод текущего состояния поля
-        print_field(rows, columns, field);
+        print_field(ROWS, COLUMNS, field);
 
         // Запрос ввода пользователя
         int fromColumn, toColumn;
@@ -149,16 +210,15 @@ void ball_sort_puzzle() {
         scanf("%d", &toColumn);
 
         // Вызываем функцию для проверки возможности перемещения вниз
-        down_possible(rows, columns, field, fromColumn - 1, toColumn - 1);
+        down_possible(ROWS, COLUMNS, field, fromColumn - 1, toColumn - 1);
 
         // Проверяем, завершена ли игра
-        if (check(rows, columns, field)) {
-	        print_field(rows, columns, field);
-
+        if (check(ROWS, COLUMNS, field)) {
+            print_field(ROWS, COLUMNS, field);
             printf("\nYOU WON!\n");
             break;
             // Спрашиваем пользователя, хочет ли он продолжить
-           // printf("\nDo you want to continue the game? (1 - yes, 0 - no): ");
+            //printf("\nDo you want to continue the game? (1 - yes, 0 - no): ");
             //scanf("%d", &continueGame);
         }
     }
@@ -214,8 +274,8 @@ void ball_sort_puzzle() {
 }*/
 
 
-/*int main() {
+int main() {
     ball_sort_puzzle();
 
     return 0;
-}*/
+}
