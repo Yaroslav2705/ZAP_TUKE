@@ -4,7 +4,7 @@
 #include <stdbool.h>
 //#include <adsprop.h>
 
-// Функция для вывода игрового поля
+// пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
 void print_field(const int rows, const int columns, char field[rows][columns]) {
     for (int i = 0; i < rows; ++i) {
         printf("%2d |", i + 1);
@@ -21,7 +21,7 @@ void print_field(const int rows, const int columns, char field[rows][columns]) {
     printf("\n");
 }
 
-// Функция для генерации игрового поля
+// пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
 void generator(const int rows, const int columns, char field[rows][columns]) {
     srand(time(NULL));
 
@@ -74,11 +74,11 @@ void generator(const int rows, const int columns, char field[rows][columns]) {
 
 
 
-// Функция для возможности перемещения вниз
+// пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
 /*void down_possible(const int rows, const int columns, char field[rows][columns], int fromColumn, int toColumn) {
     if (fromColumn < 0 || fromColumn >= columns || toColumn < 0 || toColumn >= columns) {
         printf("Invalid coordinates for movement.\n");
-        return;  // Возвращаем 0, чтобы указать, что перемещение не удалось
+        return;  // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ 0, пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
     }
 
     int fromRow = -1, toRow = -1;
@@ -101,28 +101,28 @@ void generator(const int rows, const int columns, char field[rows][columns]) {
 
     if (fromRow == -1 || toRow == -1) {
         printf("No symbol to move or invalid destination.\n");
-        return;  // Возвращаем 0, чтобы указать, что перемещение не удалось
+        return;  // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ 0, пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
     }
 
-    // Вызываем функцию для перемещения символа
+    // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
     //move_symbol(rows, columns, field, fromRow, fromColumn, toRow, toColumn);
 
     char symbol = field[fromRow][fromColumn];
     field[toRow][toColumn] = symbol;
     field[fromRow][fromColumn] = ' ';
 
-    //return 1;// Возвращаем 1, чтобы указать, что перемещение прошло успешно
+    //return 1;// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ 1, пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 }*/
 
 
 void down_possible(const int rows, const int columns, char field[rows][columns], int x, int y) {
-    // Шаг 1: Проверка границ массива
+    // пїЅпїЅпїЅ 1: пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
     if (x < 0 || x >= columns || y < 0 || y >= columns) {
         printf("Invalid coordinates for movement.\n");
         return;
     }
 
-    // Шаг 2: Проверка, что x и y не совпадают
+    // пїЅпїЅпїЅ 2: пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅ x пїЅ y пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
     if (x == y) {
         printf("Cannot move to the same column.\n");
         return;
@@ -130,7 +130,7 @@ void down_possible(const int rows, const int columns, char field[rows][columns],
 
     int fromRow = -1, toRow = -1;
 
-    // Шаг 3: Найти верхний непустой ряд в столбце x
+    // пїЅпїЅпїЅ 3: пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ x
     for (int i = 0; i < rows; ++i) {
         if (field[i][x] != ' ') {
             fromRow = i;
@@ -138,7 +138,7 @@ void down_possible(const int rows, const int columns, char field[rows][columns],
         }
     }
 
-    // Шаг 4: Найти нижний пустой ряд в столбце y
+    // пїЅпїЅпїЅ 4: пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ y
     for (int i = rows - 1; i >= 0; --i) {
         if (field[i][y] == ' ') {
             toRow = i;
@@ -146,19 +146,19 @@ void down_possible(const int rows, const int columns, char field[rows][columns],
         }
     }
 
-    // Шаг 5: Проверить, что найденные ряды корректны
+    // пїЅпїЅпїЅ 5: пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
     if (fromRow == -1 || toRow == -1) {
         printf("No symbol to move or invalid destination.\n");
         return;
     }
 
-    // Шаг 6: Проверить, что символ в столбце x совпадает с символом в столбце y (или y пустой) /*
+    // пїЅпїЅпїЅ 6: пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ x пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ y (пїЅпїЅпїЅ y пїЅпїЅпїЅпїЅпїЅпїЅ) /*
 //(field[fromRow][x] != field[toRow -1][y] && field[toRow][y] == ' '){
   //    printf("Cannot place different symbols together.\n");
     //  return;
    //
 
-    // Шаг 7: Переместить символ
+    // пїЅпїЅпїЅ 7: пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
 
     if(field[fromRow][x] ==field[toRow + 1][y] || field[rows - 1][y] == ' '){
 
@@ -171,8 +171,8 @@ void down_possible(const int rows, const int columns, char field[rows][columns],
     }
 
 
-    // Если нужно вернуть какое-то значение, то можно использовать return
-    // Но по условию, функция void, поэтому просто завершаем функцию.
+    // пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ-пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ return
+    // пїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅпїЅпїЅпїЅ void, пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ.
 }
 
 
@@ -181,11 +181,11 @@ bool check(const int rows, const int columns, char field[rows][columns]) {
     for (int col = 0; col < columns; ++col) {
         for (int row = 1; row < rows; ++row) {
             if (field[row][col] != field[0][col]) {
-                return false;  // Найдена несовпадающая пара символов
+                return false;  // пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
             }
         }
     }
-    return true;  // Все символы в каждом столбце одинаковы
+    return true;  // пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 }
 
 void ball_sort_puzzle() {
@@ -193,31 +193,31 @@ void ball_sort_puzzle() {
     const int COLUMNS = 6;
     char field[ROWS][COLUMNS];
 
-    // Генерация начального игрового поля
+    // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
     generator(ROWS, COLUMNS, field);
 
-    // Игровой цикл
+    // пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
     int continueGame = 1;
     while (continueGame) {
-        // Вывод текущего состояния поля
+        // пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
         print_field(ROWS, COLUMNS, field);
 
-        // Запрос ввода пользователя
+        // пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
         int fromColumn, toColumn;
         printf("\nEnter what: ");
         scanf("%d", &fromColumn);
         printf("Enter where: ");
         scanf("%d", &toColumn);
 
-        // Вызываем функцию для проверки возможности перемещения вниз
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
         down_possible(ROWS, COLUMNS, field, fromColumn - 1, toColumn - 1);
 
-        // Проверяем, завершена ли игра
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅ
         if (check(ROWS, COLUMNS, field)) {
             print_field(ROWS, COLUMNS, field);
             printf("\nYOU WON!\n");
             break;
-            // Спрашиваем пользователя, хочет ли он продолжить
+            // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
             //printf("\nDo you want to continue the game? (1 - yes, 0 - no): ");
             //scanf("%d", &continueGame);
         }
@@ -232,16 +232,16 @@ void ball_sort_puzzle() {
     const int COLUMNS = 6;
     char field[ROWS][COLUMNS];
 
-    // Генерация начального игрового поля
+    // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
     generator(ROWS, COLUMNS, field);
 
-    // Игровой цикл
+    // пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
     int continueGame = 1;
     while (continueGame) {
-        // Вывод текущего состояния поля
+        // пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
         print_field(ROWS, COLUMNS, field);
 
-        // Запрос ввода пользователя
+        // пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
         int fromColumn, toColumn;
         printf("\nEnter what: ");
         scanf("%d", &fromColumn);
@@ -249,24 +249,24 @@ void ball_sort_puzzle() {
         scanf("%d", &toColumn);
 
 
-        // Проверка, если пользователь выбрал полный столбец
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
         if (fromColumn == 0 || fromColumn == COLUMNS + 1 || toColumn == 0 || toColumn == COLUMNS + 1) {
             printf("MUST BE SAME\n");
         } else {
-            // Проверяем, было ли перемещение
+            // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
             int moveOccurred = down_possible(ROWS, COLUMNS, field, fromColumn - 1, toColumn - 1);
 
-            // Если было перемещение, выводим обновленное состояние поля
+            // пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
             if (moveOccurred) {
                 print_field(ROWS, COLUMNS, field);
             }
         }
 
-        // Проверяем, завершена ли игра
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅ
         if (check(ROWS, COLUMNS, field)) {
             printf("\nYOU WON!\n");
 
-            // Спрашиваем пользователя, хочет ли он продолжить
+            // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
             printf("\nDo you want to continue the game? (1 - yes, 0 - no): ");
             scanf("%d", &continueGame);
         }
@@ -274,8 +274,8 @@ void ball_sort_puzzle() {
 }*/
 
 
-int main() {
-    ball_sort_puzzle();
+//int main() {
+ //   ball_sort_puzzle();
 
-    return 0;
-}
+   // return 0;
+//}
