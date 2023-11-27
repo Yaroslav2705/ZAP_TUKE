@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <time.h>
 #include <stdbool.h>
-//nclude <adsprop.h>
+#include "ballsortpuzzle.h"
 
 // Функция для вывода игрового поля
 void print_field(const int rows, const int columns, char field[rows][columns]) {
