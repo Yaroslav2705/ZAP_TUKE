@@ -86,7 +86,7 @@ void generator(const int rows, const int columns, char field[rows][columns]) {
 void down_possible(const int rows, const int columns, char field[rows][columns], int x, int y) {
     // Шаг 1: Проверка границ массива
     if (x < 0 || x >= columns || y < 0 || y >= columns) {
-        printf("Invalid coordinates for movement.\n");
+        printf("MUST BE SAME\n");
         return;
     }
 
