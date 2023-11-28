@@ -5,6 +5,7 @@
 #include <stdbool.h>
 #include "ballsortpuzzle.h"
 
+// Функция для вывода игрового поля
 void game_field(const int rows, const int columns, char field[rows][columns]) {
     for (int i = 0; i < rows; ++i) {
         printf("%2d |", i + 1);
@@ -29,6 +30,7 @@ void game_field(const int rows, const int columns, char field[rows][columns]) {
 
 // Функция для генерации игрового поля
 
+
 void generator(const int rows, const int columns, char field[rows][columns]) {
     srand(time(NULL));
 
@@ -44,13 +46,25 @@ void generator(const int rows, const int columns, char field[rows][columns]) {
         empty2 = rand() % columns;
     } while (empty2 == empty1);
 
-    // Определение количества символов в зависимости от количества столбцов
-    int numSymbols = columns - 2; // всегда 2 столбца должны быть пустыми
-    if (numSymbols < 1) {
-        numSymbols = 1; // минимум 1 символ
+    // Определение количества типов символов
+    int numTypes = columns - 2;
+
+    // Генерация символов для каждого типа
+    char usedSymbols[numTypes];
+    for (int i = 0; i < numTypes; i++) {
+        usedSymbols[i] = '!' + i; // начинать с символа '!' и увеличивать ASCII-код по мере увеличения индекса
+    }
+
+    // Перемешивание массива символов для получения случайного порядка
+    for (int i = numTypes - 1; i > 0; --i) {
+        int j = rand() % (i + 1);
+        char temp = usedSymbols[i];
+        usedSymbols[i] = usedSymbols[j];
+        usedSymbols[j] = temp;
     }
 
     // Задание символов для остальных столбцов
+    int typeIndex = 0;
     for (int col = 0; col < columns; col++) {
         // Проверка, является ли столбец одним из пустых
         if (col == empty1 || col == empty2) {
@@ -59,28 +73,14 @@ void generator(const int rows, const int columns, char field[rows][columns]) {
                 field[row][col] = ' ';
             }
         } else {
-            // Если это не пустой столбец, сгенерировать символы ASCII
-            char usedSymbols[numSymbols];
-            for (int i = 0; i < numSymbols; i++) {
-                usedSymbols[i] = '!' + i; // начинать с символа '!' и увеличивать ASCII-код по мере увеличения индекса
-            }
-
-            // Перемешивание массива символов для получения случайного порядка
-            for (int i = numSymbols - 1; i > 0; --i) {
-                int j = rand() % (i + 1);
-                char temp = usedSymbols[i];
-                usedSymbols[i] = usedSymbols[j];
-                usedSymbols[j] = temp;
-            }
-
-            // Установка символов для каждой строки в столбце
+            // Если это не пустой столбец, установить символы для каждой строки
             for (int row = 0; row < rows; row++) {
-                field[row][col] = usedSymbols[row % numSymbols];
+                field[row][col] = usedSymbols[typeIndex];
+                typeIndex = (typeIndex + 1) % numTypes;
             }
         }
     }
 }
-
 
 
 void down_possible(const int rows, const int columns, char field[rows][columns], int x, int y) {
@@ -160,8 +160,8 @@ bool check(const int rows, const int columns, char field[rows][columns]) {
 }
 
 void ball_sort_puzzle() {
-    const int ROWS = 4;
-    const int COLUMNS = 6;
+    const int ROWS = 5;
+    const int COLUMNS = 5;
     char field[ROWS][COLUMNS];
 
     // Генерация начального игрового поля
@@ -193,4 +193,10 @@ void ball_sort_puzzle() {
             //scanf("%d", &continueGame);
         }
     }
+}
+
+int main() {
+    ball_sort_puzzle();
+
+    return 0;
 }
