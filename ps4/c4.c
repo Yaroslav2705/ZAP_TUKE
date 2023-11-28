@@ -16,7 +16,7 @@ int is_valid_move(int rows, int cols, const char board[rows][cols], int col) {
     }
 
     // Проверяем, что столбец не полностью заполнен
-    return board[0][col] == ' ';
+    return board[0][col] == '.';
 }
 
 int drop_piece(int rows, int cols, char board[rows][cols], int col, char player_piece) {
@@ -27,7 +27,7 @@ int drop_piece(int rows, int cols, char board[rows][cols], int col, char player_
 
     // Находим первую пустую ячейку в столбце и помещаем туда фишку игрока
     for (int i = rows - 1; i >= 0; --i) {
-        if (board[i][col] == ' ') {
+        if (board[i][col] == '.') {
             board[i][col] = player_piece;
             return i + 1;  // Возвращаем номер строки, куда была помещена фишка (1-индексация)
         }
