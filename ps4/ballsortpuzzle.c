@@ -92,7 +92,7 @@ void down_possible(const int rows, const int columns, char field[rows][columns],
 
     // Шаг 2: Проверка, что x и y не совпадают
     if (x == y) {
-        printf("Cannot move to the same column.\n");
+        printf("MUST BE SAME\n");
         return;
     }
 
@@ -117,7 +117,7 @@ void down_possible(const int rows, const int columns, char field[rows][columns],
 
     // Шаг 5: Проверить, что найденные ряды корректны
     if (fromRow == -1 || toRow == -1) {
-        printf("TO BE SAME\n");
+        printf("MUST BE SAME\n");
         return;
     }
 
@@ -135,7 +135,7 @@ void down_possible(const int rows, const int columns, char field[rows][columns],
         field[toRow][y] = symbol;
         field[fromRow][x] = ' ';
     } else if(field[fromRow][x] != field[toRow -1][y]){
-        printf("TO BE SAME\n");
+        printf("MUST BE SAME\n");
         return;
     }
 
