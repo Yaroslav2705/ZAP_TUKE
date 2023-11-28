@@ -37,7 +37,7 @@ int drop_piece(int rows, int cols, char board[rows][cols], int col, char player_
     for (int i = rows - 1; i >= 0; --i) {
         if (board[i][col] == '.') {
             board[i][col] = player_piece;
-            return i;  // Возвращаем номер строки, куда была помещена фишка (1-индексация)
+            return i + 1;  // Возвращаем номер строки, куда была помещена фишка (1-индексация)
         }
     }
 
