@@ -30,13 +30,13 @@ int is_valid_move(int rows, int cols, const char board[rows][cols], int col) {
 int drop_piece(int rows, int cols, char board[rows][cols], int col, char player_piece) {
     // Kontrola, či stĺpec nie je plný
     --col;
-    if (board[0][col] != ' ') {
+    if (board[0][col] != '.') {
         return 0;  // Nemožno vložiť krúžok, stĺpec je plný
     }
 
     // Umiestnenie krúžka do prvého voľného riadku v stĺpci
     for (int i = rows - 1; i >= 0; --i) {
-        if (board[i][col] == ' ') {
+        if (board[i][col] == '.') {
             board[i][col] = player_piece;
             return i;  // Vráti číslo riadku, kde bol umiestnený krúžok
         }
