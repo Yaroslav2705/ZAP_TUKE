@@ -85,7 +85,7 @@ void generator(const int rows, const int columns, char field[rows][columns]) {
 
 void down_possible(const int rows, const int columns, char field[rows][columns], int x, int y) {
     // Шаг 1: Проверка границ массива
-    if (x < 0 || x >= columns || y < 0 || y >= columns) {
+    if (x < 1 || x > columns || y < 1 || y > columns) {
         printf("MUST BE SAME\n");
         return;
     }
@@ -97,13 +97,13 @@ void down_possible(const int rows, const int columns, char field[rows][columns],
     }
 
     ///їїї
-    if( field[rows-1][x] == ' ' ){
+    if( field[rows-1][x - 1] == ' ' ){
         printf("MUST BE SAME\n");
         return;
     }
     ///їїї
 
-    if(field[0][y] != ' '){
+    if(field[0][y - 1] != ' '){
         printf("MUST BE SAME\n");
         return;
     }
@@ -112,7 +112,7 @@ void down_possible(const int rows, const int columns, char field[rows][columns],
 
     // Шаг 3: Найти верхний непустой ряд в столбце x
     for (int i = 0; i < rows; ++i) {
-        if (field[i][x] != ' ') {
+        if (field[i][x - 1] != ' ') {
             fromRow = i;
             break;
         }
@@ -120,7 +120,7 @@ void down_possible(const int rows, const int columns, char field[rows][columns],
 
     // Шаг 4: Найти нижний пустой ряд в столбце y
     for (int i = rows - 1; i >= 0; --i) {
-        if (field[i][y] == ' ') {
+        if (field[i][y - 1] == ' ') {
             toRow = i;
             break;
         }
@@ -128,26 +128,22 @@ void down_possible(const int rows, const int columns, char field[rows][columns],
 
     // Шаг 5: Проверить, что найденные ряды корректны
     if (fromRow == -1 || toRow == -1) {
-        printf("MUST BE SAME4\n");
+        printf("MUST BE SAME\n");
         return;
     }
 
     // Шаг 7: Переместить символ
 
-    if(field[fromRow][x] ==field[toRow + 1][y] || field[rows - 1][y] == ' '){
+    if(field[fromRow][x - 1] ==field[toRow + 1][y - 1] || field[rows - 1][y - 1] == ' '){
 
-        char symbol = field[fromRow][x];
-        field[toRow][y] = symbol;
-        field[fromRow][x] = ' ';
-    } else if(field[fromRow][x] != field[toRow + 1][y]){
-        printf("MUST BE SAME9\n");
+        char symbol = field[fromRow][x - 1];
+        field[toRow][y - 1] = symbol;
+        field[fromRow][x - 1] = ' ';
+    } else if(field[fromRow][x - 1] != field[toRow - 1][y - 1]){
+        printf("MUST BE SAME\n");
         return;
     }
 
-
-
-    // Если нужно вернуть какое-то значение, то можно использовать return
-    // Но по условию, функция void, поэтому просто завершаем функцию.
 }
 
 
