@@ -28,20 +28,20 @@ int is_valid_move(int rows, int cols, const char board[rows][cols], int col) {
 }
 
 int drop_piece(int rows, int cols, char board[rows][cols], int col, char player_piece) {
-    // Проверяем, что ход допустим
-    if (!is_valid_move(rows, cols, board, col)) {
-        return 0;  // Ход недопустим
+    // Kontrola, či stĺpec nie je plný
+    if (board[0][col] != ' ') {
+        return 0;  // Nemožno vložiť krúžok, stĺpec je plný
     }
 
-    // Находим первую пустую ячейку в столбце и помещаем туда фишку игрока
+    // Umiestnenie krúžka do prvého voľného riadku v stĺpci
     for (int i = rows - 1; i >= 0; --i) {
-        if (board[i][col] == '.') {
+        if (board[i][col] == ' ') {
             board[i][col] = player_piece;
-            return i + 1;  // Возвращаем номер строки, куда была помещена фишка (1-индексация)
+            return i + 1;  // Vráti číslo riadku, kde bol umiestnený krúžok
         }
     }
 
-    return 0;  // В случае, если столбец полностью заполнен (что не должно произойти при правильной проверке)
+    return 0;  // Ak sa krúžok nedá umiestniť, vráti 0
 }
 
 int is_board_full(int rows, int cols, const char board[rows][cols]){
