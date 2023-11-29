@@ -103,6 +103,10 @@ void down_possible(const int rows, const int columns, char field[rows][columns],
    }
    ///їїї
 
+    if(field[rows][y] != ' '){
+        printf("MUST BE SAME\n");
+        return;
+    }
 
     int fromRow, toRow;
 
