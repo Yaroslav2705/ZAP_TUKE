@@ -97,13 +97,13 @@ void down_possible(const int rows, const int columns, char field[rows][columns],
     }
 
     ///їїї
-   if( field[0][x] == ' ' ){
-    printf("MUST BE SAME\n");
-    return;
-   }
-   ///їїї
+   if( field[rows-1][x] == ' ' ){
+        printf("MUST BE SAME3\n");
+        return;
+    }
+    ///їїї
 
-    if(field[rows][y] != ' '){
+    if(field[0][y] != ' '){
         printf("MUST BE SAME\n");
         return;
     }
