@@ -97,13 +97,13 @@ void down_possible(const int rows, const int columns, char field[rows][columns],
     }
 
     ///їїї
-   if( field[rows-1][x] == ' ' ){
+    if( field[rows-1][x] == ' ' ){
         printf("MUST BE SAME\n");
         return;
     }
     ///їїї
 
-    if(field[rows][y] != ' '){
+    if(field[0][y] != ' '){
         printf("MUST BE SAME\n");
         return;
     }
@@ -128,15 +128,9 @@ void down_possible(const int rows, const int columns, char field[rows][columns],
 
     // Шаг 5: Проверить, что найденные ряды корректны
     if (fromRow == -1 || toRow == -1) {
-        printf("MUST BE SAME\n");
+        printf("MUST BE SAME4\n");
         return;
     }
-
-    // Шаг 6: Проверить, что символ в столбце x совпадает с символом в столбце y (или y пустой) /*
-//(field[fromRow][x] != field[toRow -1][y] && field[toRow][y] == ' '){
-    //    printf("Cannot place different symbols together.\n");
-    //  return;
-    //
 
     // Шаг 7: Переместить символ
 
@@ -145,11 +139,10 @@ void down_possible(const int rows, const int columns, char field[rows][columns],
         char symbol = field[fromRow][x];
         field[toRow][y] = symbol;
         field[fromRow][x] = ' ';
-    } else if(field[fromRow][x] != field[toRow -1][y]){
-        printf("MUST BE SAME\n");
+    } else if(field[fromRow][x] != field[toRow + 1][y]){
+        printf("MUST BE SAME9\n");
         return;
     }
-
 
 
 
