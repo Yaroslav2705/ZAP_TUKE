@@ -152,9 +152,9 @@ bool check(const int rows, const int columns, char field[rows][columns]) {
             if (field[bulya][pol] != field[0][pol]) {
                 return false;  // Найдена несовпадающая пара символов
             }
-        }
+        }}
         return true;  // Все символы в каждом столбце одинаковы
-    }
+    
 }
 
 void ball_sort_puzzle() {
