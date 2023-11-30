@@ -2,17 +2,17 @@
 #include "c4.h"
 
 void initialize_board(int rows, int cols, char board[rows][cols]) {
-    for (int i = 0; i < rows; ++i) {
-        for (int j = 0; j < cols; ++j) {
-            board[i][j] = '.';  // Initialize each cell with a space character
+    for (int kak = 0; kak < rows; ++kak) {
+        for (int kok = 0; kok < cols; ++kok) {
+            board[kak][kok] = '.';  // Initialize each cell with a space character
         }
     }
 }
 
 int is_valid_move(int rows, int cols, const char board[rows][cols], int col) {
-    
+
     --col;
-    
+
     // Проверяем, что столбец находится в пределах игрового поля
     if (col < 0 || col >= cols) {
         return 0;
@@ -46,9 +46,9 @@ int drop_piece(int rows, int cols, char board[rows][cols], int col, char player_
 }
 
 int is_board_full(int rows, int cols, const char board[rows][cols]){
-    for(int q = 0; q < cols; q++){
-        for(int z = 0; z < rows; z++){
-            if(board[z][q] != '.'){
+    for(int waq = 0; waq < cols; waq++){
+        for(int svo = 0; svo < rows; svo++){
+            if(board[svo][waq] != '.'){
                 return 1;
             }
         }
@@ -59,80 +59,80 @@ int is_board_full(int rows, int cols, const char board[rows][cols]){
 
 int check_win(int rows, int cols, const char board[rows][cols], int row, int col, char player_piece) {
     // Проверка горизонтальной линии
-    int count = 0;
-    for (int c = 0; c < cols; ++c) {
-        if (board[row][c] == player_piece) {
-            count++;
-            if (count == 4) {
+    int cat = 0;
+    for (int lol = 0; lol < cols; ++lol) {
+        if (board[row][lol] == player_piece) {
+            cat++;
+            if (cat == 4) {
                 return 1;  // Победа
             }
         } else {
-            count = 0;  // Обнуляем счетчик при обнаружении другого символа
+            cat = 0;  // Обнуляем счетчик при обнаружении другого символа
         }
     }
 
     // Проверка вертикальной линии
-    count = 0;
-    for (int r = 0; r < rows; ++r) {
-        if (board[r][col] == player_piece) {
-            count++;
-            if (count == 4) {
+    cat = 0;
+    for (int sas = 0; sas < rows; ++sas) {
+        if (board[sas][col] == player_piece) {
+            cat++;
+            if (cat == 4) {
                 return 1;  // Победа
             }
         } else {
-            count = 0;  // Обнуляем счетчик при обнаружении другого символа
+            cat = 0;  // Обнуляем счетчик при обнаружении другого символа
         }
     }
 
     // Проверка диагонали (лево-верх - право-низ)
-    count = 0;
-    for (int r = row, c = col; r < rows && c < cols; ++r, ++c) {
-        if (board[r][c] == player_piece) {
-            count++;
-            if (count == 4) {
+    cat = 0;
+    for (int sas = row, wsw = col; sas < rows && wsw < cols; ++sas, ++wsw) {
+        if (board[sas][wsw] == player_piece) {
+            cat++;
+            if (cat == 4) {
                 return 1;  // Победа
             }
         } else {
-            count = 0;  // Обнуляем счетчик при обнаружении другого символа
+            cat = 0;  // Обнуляем счетчик при обнаружении другого символа
         }
     }
 
     // Проверка диагонали (лево-низ - право-верх)
-    count = 0;
-    for (int r = row, c = col; r >= 0 && c < cols; --r, ++c) {
-        if (board[r][c] == player_piece) {
-            count++;
-            if (count == 4) {
+    cat = 0;
+    for (int wqw = row, sas = col; wqw >= 0 && sas < cols; --wqw, ++sas) {
+        if (board[wqw][sas] == player_piece) {
+            cat++;
+            if (cat == 4) {
                 return 1;  // Победа
             }
         } else {
-            count = 0;  // Обнуляем счетчик при обнаружении другого символа
+            cat = 0;  // Обнуляем счетчик при обнаружении другого символа
         }
     }
 
     // Проверка диагонали (право-верх - лево-низ)
-    count = 0;
-    for (int r = row, c = col; r >= 0 && c >= 0; --r, --c) {
-        if (board[r][c] == player_piece) {
-            count++;
-            if (count == 4) {
+    cat = 0;
+    for (int wqw = row, sas = col; wqw >= 0 && sas >= 0; --wqw, --sas) {
+        if (board[wqw][sas] == player_piece) {
+            cat++;
+            if (cat == 4) {
                 return 1;  // Победа
             }
         } else {
-            count = 0;  // Обнуляем счетчик при обнаружении другого символа
+            cat = 0;  // Обнуляем счетчик при обнаружении другого символа
         }
     }
 
     // Проверка диагонали (право-низ - лево-верх)
-    count = 0;
-    for (int r = row, c = col; r < rows && c >= 0; ++r, --c) {
-        if (board[r][c] == player_piece) {
-            count++;
-            if (count == 4) {
+    cat = 0;
+    for (int wqw = row, sas = col; wqw < rows && sas >= 0; ++wqw, --sas) {
+        if (board[wqw][sas] == player_piece) {
+            cat++;
+            if (cat == 4) {
                 return 1;  // Победа
             }
         } else {
-            count = 0;  // Обнуляем счетчик при обнаружении другого символа
+            cat = 0;  // Обнуляем счетчик при обнаружении другого символа
         }
     }
 
