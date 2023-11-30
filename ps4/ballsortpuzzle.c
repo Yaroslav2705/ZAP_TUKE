@@ -1,4 +1,3 @@
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
@@ -7,10 +6,10 @@
 
 // Функция для вывода игрового поля
 void game_field(const int rows, const int columns, char field[rows][columns]) {
-    for (int i = 0; i < rows; ++i) {
-        printf("%2d |", i + 1);
-        for (int j = 0; j < columns; ++j) {
-            printf(" %c |", field[i][j]);
+    for (int kak = 0; kak < rows; ++kak) {
+        printf("%2d |", kak + 1);
+        for (int kok = 0; kok < columns; ++kok) {
+            printf(" %c |", field[kak][kok]);
         }
         printf("\n");
     }
@@ -22,12 +21,11 @@ void game_field(const int rows, const int columns, char field[rows][columns]) {
     printf("\n");
 
     printf("   ");
-    for (int j = 1; j <= columns; ++j) {
-        printf("  %d ", j);
+    for (int kok = 1; kok <= columns; ++kok) {
+        printf("  %d ", kok);
     }
     printf("\n");
 }
-
 // Функция для генерации игрового поля
 
 
@@ -40,43 +38,43 @@ void generator(const int rows, const int columns, char field[rows][columns]) {
     }
 
     // Выбор двух столбцов для пустоты
-    int empty1 = rand() % columns;
-    int empty2;
+    int pu1 = rand() % columns;
+    int pu2;
     do {
-        empty2 = rand() % columns;
-    } while (empty2 == empty1);
+        pu2 = rand() % columns;
+    } while (pu2 == pu1);
 
     // Определение количества типов символов
-    int numTypes = columns - 2;
+    int nomir = columns - 2;
 
     // Генерация символов для каждого типа
-    char usedSymbols[numTypes];
-    for (int i = 0; i < numTypes; i++) {
-        usedSymbols[i] = '!' + i; // начинать с символа '!' и увеличивать ASCII-код по мере увеличения индекса
+    char parap[nomir];
+    for (int kak = 0; kak < nomir; kak++) {
+        parap[kak] = '!' + kak; // начинать с символа '!' и увеличивать ASCII-код по мере увеличения индекса
     }
 
     // Перемешивание массива символов для получения случайного порядка
-    for (int i = numTypes - 1; i > 0; --i) {
-        int j = rand() % (i + 1);
-        char temp = usedSymbols[i];
-        usedSymbols[i] = usedSymbols[j];
-        usedSymbols[j] = temp;
+    for (int kak = nomir - 1; kak > 0; --kak) {
+        int kok = rand() % (kak + 1);
+        char temp = parap[kak];
+        parap[kak] = parap[kok];
+        parap[kok] = temp;
     }
 
     // Задание символов для остальных столбцов
     int typeIndex = 0;
-    for (int col = 0; col < columns; col++) {
+    for (int pol = 0; pol < columns; pol++) {
         // Проверка, является ли столбец одним из пустых
-        if (col == empty1 || col == empty2) {
+        if (pol == pu1 || pol == pu2) {
             // Если это пустой столбец, установить все строки в пробелы
-            for (int row = 0; row < rows; row++) {
-                field[row][col] = ' ';
+            for (int bulya = 0; bulya < rows; bulya++) {
+                field[bulya][pol] = ' ';
             }
         } else {
             // Если это не пустой столбец, установить символы для каждой строки
-            for (int row = 0; row < rows; row++) {
-                field[row][col] = usedSymbols[typeIndex];
-                typeIndex = (typeIndex + 1) % numTypes;
+            for (int bulya = 0; bulya < rows; bulya++) {
+                field[bulya][pol] = parap[typeIndex];
+                typeIndex = (typeIndex + 1) % nomir;
             }
         }
     }
@@ -108,38 +106,38 @@ void down_possible(const int rows, const int columns, char field[rows][columns],
         return;
     }
 
-    int fromRow, toRow;
+    int zkolya, vkolya;
 
     // Шаг 3: Найти верхний непустой ряд в столбце x
-    for (int i = 0; i < rows; ++i) {
-        if (field[i][x - 1] != ' ') {
-            fromRow = i;
+    for (int kak = 0; kak < rows; ++kak) {
+        if (field[kak][x - 1] != ' ') {
+            zkolya = kak;
             break;
         }
     }
 
     // Шаг 4: Найти нижний пустой ряд в столбце y
-    for (int i = rows - 1; i >= 0; --i) {
-        if (field[i][y - 1] == ' ') {
-            toRow = i;
+    for (int kak = rows - 1; kak >= 0; --kak) {
+        if (field[kak][y - 1] == ' ') {
+            vkolya = kak;
             break;
         }
     }
 
     // Шаг 5: Проверить, что найденные ряды корректны
-    if (fromRow == -1 || toRow == -1) {
+    if (zkolya == -1 || vkolya == -1) {
         printf("MUST BE SAME\n");
         return;
     }
 
     // Шаг 7: Переместить символ
 
-    if(field[fromRow][x - 1] ==field[toRow + 1][y - 1] || field[rows - 1][y - 1] == ' '){
+    if(field[zkolya][x - 1] ==field[vkolya + 1][y - 1] || field[rows - 1][y - 1] == ' '){
 
-        char symbol = field[fromRow][x - 1];
-        field[toRow][y - 1] = symbol;
-        field[fromRow][x - 1] = ' ';
-    } else if(field[fromRow][x - 1] != field[toRow - 1][y - 1]){
+        char symbol = field[zkolya][x - 1];
+        field[vkolya][y - 1] = symbol;
+        field[zkolya][x - 1] = ' ';
+    } else if(field[vkolya][x - 1] != field[zkolya - 1][y - 1]){
         printf("MUST BE SAME\n");
         return;
     }
@@ -149,54 +147,48 @@ void down_possible(const int rows, const int columns, char field[rows][columns],
 
 
 bool check(const int rows, const int columns, char field[rows][columns]) {
-    for (int col = 0; col < columns; ++col) {
-        for (int row = 1; row < rows; ++row) {
-            if (field[row][col] != field[0][col]) {
+    for (int pol = 0; pol < columns; ++pol) {
+        for (int bulya = 1; bulya < rows; ++bulya) {
+            if (field[bulya][pol] != field[0][pol]) {
                 return false;  // Найдена несовпадающая пара символов
             }
         }
+        return true;  // Все символы в каждом столбце одинаковы
     }
-    return true;  // Все символы в каждом столбце одинаковы
 }
 
 void ball_sort_puzzle() {
-    const int ROWS = 5;
-    const int COLUMNS = 5;
-    char field[ROWS][COLUMNS];
+    const int N_ROWS = 5;
+    const int N_COLUMNS = 5;
+    char play_area[N_ROWS][N_COLUMNS];
 
     // Генерация начального игрового поля
-    generator(ROWS, COLUMNS, field);
+    generator(N_ROWS, N_COLUMNS, play_area);
 
     // Игровой цикл
-    int continueGame = 1;
-    while (continueGame) {
+    int continue_playing = 1;
+    while (continue_playing) {
         // Вывод текущего состояния поля
-        game_field(ROWS, COLUMNS, field);
+        game_field(N_ROWS, N_COLUMNS, play_area);
 
         // Запрос ввода пользователя
-        int fromColumn, toColumn;
-        printf("\nEnter what: ");
-        scanf("%d", &fromColumn);
-        printf("Enter where: ");
-        scanf("%d", &toColumn);
+        int source_column, destination_column;
+        printf("\nEnter source column: ");
+        scanf("%d", &source_column);
+        printf("Enter destination column: ");
+        scanf("%d", &destination_column);
 
         // Вызываем функцию для проверки возможности перемещения вниз
-        down_possible(ROWS, COLUMNS, field, fromColumn - 1, toColumn - 1);
+        down_possible(N_ROWS, N_COLUMNS, play_area, source_column, destination_column);
 
         // Проверяем, завершена ли игра
-        if (check(ROWS, COLUMNS, field)) {
-            game_field(ROWS, COLUMNS, field);
+        if (check(N_ROWS, N_COLUMNS, play_area)) {
+            game_field(N_ROWS, N_COLUMNS, play_area);
             printf("\nYOU WON!\n");
             break;
             // Спрашиваем пользователя, хочет ли он продолжить
             //printf("\nDo you want to continue the game? (1 - yes, 0 - no): ");
-            //scanf("%d", &continueGame);
+            //scanf("%d", &continue_playing);
         }
     }
 }
-
-/*int main() {
-    ball_sort_puzzle();
-
-    return 0;
-}*/
