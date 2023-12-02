@@ -1,33 +1,22 @@
+#include <ncurses.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
 #include <stdbool.h>
-#include "ballsortpuzzle.h"
+//#include "ballsortpuzzle.h"
 
-// Функция для вывода игрового поля
-void game_field(const int rows, const int columns, char field[rows][columns]) {
-    for (int kak = 0; kak < rows; ++kak) {
-        printf("%2d |", kak + 1);
-        for (int kok = 0; kok < columns; ++kok) {
-            printf(" %c |", field[kak][kok]);
-        }
-        printf("\n");
+short get_color(char symbol) {
+    switch (symbol) {
+        case '!':
+            return 1;
+        case '"':
+            return 2;
+        case '#':
+            return 3;
+        default:
+            return 0;
     }
-    printf("    --- ---");
-
-    for(int q = 0; q + 2 < columns; q++){
-        printf(" ---");
-    }
-    printf("\n");
-
-    printf("   ");
-    for (int kok = 1; kok <= columns; ++kok) {
-        printf("  %d ", kok);
-    }
-    printf("\n");
 }
-// Функция для генерации игрового поля
-
 
 void generator(const int rows, const int columns, char field[rows][columns]) {
     srand(time(NULL));
@@ -80,35 +69,112 @@ void generator(const int rows, const int columns, char field[rows][columns]) {
     }
 }
 
+void initialize_colors() {
+    start_color();
+    init_pair(1, COLOR_RED, COLOR_BLACK);
+    init_pair(2, COLOR_GREEN, COLOR_BLACK);
+    init_pair(3, COLOR_BLUE, COLOR_BLACK);
+    }
+
+
+void game_field(const int rows, const int columns, char field[rows][columns]) {
+    clear();
+    initialize_colors();
+
+    for (int kak = 0; kak < rows; ++kak) {
+        // Display the row
+        mvprintw(1 + kak, 0, "%2d|", kak + 1);
+        for (int kok = 0; kok < columns; ++kok) {
+            char symbol = field[kak][kok];
+
+            // Check for an empty space
+            if (symbol != ' ') {
+                short color = get_color(symbol);
+
+                // Enable symbol color and bold attribute
+                attron(COLOR_PAIR(color) | A_BOLD);
+
+                // Display the colored square
+                mvprintw(1 + kak, 4 + 4 * kok, "¦");
+
+                // Turn off symbol color and bold attribute
+                attroff(COLOR_PAIR(color) | A_BOLD);
+            } else {
+                // If the space is empty, display a space and the separator symbol
+                mvprintw(1 + kak, 4 + 4 * kok, " ");
+            }
+
+            mvprintw(1 + kak, 6 + 4 * kok, "|");
+        }
+
+        printw("\n");
+    }
+
+    // Display the remaining part of the field
+    printw("   --- ---");
+    for (int q = 0; q + 2 < columns; q++) {
+        printw(" ---");
+    }
+    printw("\n");
+
+    printw("   ");
+    for (int j = 1; j <= columns; ++j) {
+        printw(" %d  ", j);
+    }
+    printw("\n");
+
+    refresh();
+}
+
+
 
 void down_possible(const int rows, const int columns, char field[rows][columns], int x, int y) {
-    // Шаг 1: Проверка границ массива
-    if (x < 1 || x > columns || y < 1 || y > columns) {
-        printf("MUST BE SAME\n");
-        return;
-    }
+  // Шаг 1: Проверка границ массива
+	//initscr();
 
-    // Шаг 2: Проверка, что x и y не совпадают
-    if (x == y) {
-        printf("MUST BE SAME\n");
-        return;
-    }
+  if (x < 1 || x > columns || y < 1 || y > columns) {
+	attron(COLOR_PAIR(1) | A_BOLD); // Red color, bold text
+        mvprintw(13, 0, "MUST BE SAME");
+        attroff(COLOR_PAIR(1) | A_BOLD);
+        refresh();
+        napms(1000);
+        return;  
+  }
 
-    ///їїї
-    if( field[rows-1][x - 1] == ' ' ){
-        printf("MUST BE SAME\n");
-        return;
-    }
-    ///їїї
+  // Шаг 2: Проверка, что x и y не совпадают
+  if (x == y) {
+	attron(COLOR_PAIR(1) | A_BOLD); // Red color, bold text
+        mvprintw(13, 0, "MUST BE SAME");
+        attroff(COLOR_PAIR(1) | A_BOLD);
+        refresh();
+        napms(1000);
+        return;	
+  }
 
-    if(field[0][y - 1] != ' '){
-        printf("MUST BE SAME\n");
-        return;
-    }
+  ///їїї
+  if( field[rows-1][x - 1] == ' ' ){
+	attron(COLOR_PAIR(1) | A_BOLD); // Red color, bold text
+        mvprintw(13, 0, "MUST BE SAME");
+        attroff(COLOR_PAIR(1) | A_BOLD);
+        refresh();
+        napms(1000);
+        return;    
+}
+  ///їїї
 
-    int zkolya, vkolya;
+  if(field[0][y - 1] != ' '){
+	attron(COLOR_PAIR(1) | A_BOLD); // Red color, bold text
+        mvprintw(13, 0, "MUST BE SAME");
+        attroff(COLOR_PAIR(1) | A_BOLD);
+        refresh();
+        napms(1000);
+        return;    	
+ 
+}
 
-    // Шаг 3: Найти верхний непустой ряд в столбце x
+  int zkolya, vkolya;
+
+  // Шаг 3: Найти верхний непустой ряд в столбце x
     for (int kak = 0; kak < rows; ++kak) {
         if (field[kak][x - 1] != ' ') {
             zkolya = kak;
@@ -124,26 +190,34 @@ void down_possible(const int rows, const int columns, char field[rows][columns],
         }
     }
 
-    // Шаг 5: Проверить, что найденные ряды корректны
-    if (zkolya == -1 || vkolya == -1) {
-        printf("MUST BE SAME\n");
-        return;
-    }
+  // Шаг 5: Проверить, что найденные ряды корректны
+  if (zkolya == -1 || vkolya == -1) {
+	attron(COLOR_PAIR(1) | A_BOLD); // Red color, bold text
+        mvprintw(13, 0, "MUST BE SAME");
+        attroff(COLOR_PAIR(1) | A_BOLD);
+        refresh();
+        napms(1000);
+        return;    
+  }
 
-    // Шаг 7: Переместить символ
+  // Шаг 7: Переместить символ
 
-    if(field[zkolya][x - 1] ==field[vkolya + 1][y - 1] || field[rows - 1][y - 1] == ' '){
+  if(field[zkolya][x - 1] ==field[vkolya + 1][y - 1] || field[rows - 1][y - 1] == ' '){
 
-        char symbol = field[zkolya][x - 1];
-        field[vkolya][y - 1] = symbol;
+        char tuta = field[zkolya][x - 1];
+        field[vkolya][y - 1] = tuta;
         field[zkolya][x - 1] = ' ';
-    } else if(field[vkolya][x - 1] != field[zkolya - 1][y - 1]){
-        printf("MUST BE SAME\n");
-        return;
-    }
+    } else if(field[vkolya][x - 1] != field[zkolya - 1][y - 1]){    
+	attron(COLOR_PAIR(1) | A_BOLD); // Red color, bold text
+        mvprintw(13, 0, "MUST BE SAME");
+        attroff(COLOR_PAIR(1) | A_BOLD);
+        refresh();
+        napms(1000);
+        return; 
+}
+	
 
 }
-
 
 
 bool check(const int rows, const int columns, char field[rows][columns]) {
@@ -152,43 +226,72 @@ bool check(const int rows, const int columns, char field[rows][columns]) {
             if (field[bulya][pol] != field[0][pol]) {
                 return false;  // Найдена несовпадающая пара символов
             }
-        }}
+        }
+        }
         return true;  // Все символы в каждом столбце одинаковы
     
 }
 
 void ball_sort_puzzle() {
-    const int N_ROWS = 5;
-    const int N_COLUMNS = 5;
-    char play_area[N_ROWS][N_COLUMNS];
+    // Initialize ncurses
+    initscr();
+    keypad(stdscr, TRUE);  // Enable special keys
+    noecho();  // Don't echo user input
+    curs_set(0);  // Hide the cursor
 
-    // Генерация начального игрового поля
-    generator(N_ROWS, N_COLUMNS, play_area);
+    const int ROWS = 5;
+    const int COLUMNS = 5;
+    char field[ROWS][COLUMNS];
 
-    // Игровой цикл
-    int continue_playing = 1;
-    while (continue_playing) {
-        // Вывод текущего состояния поля
-        game_field(N_ROWS, N_COLUMNS, play_area);
+    generator(ROWS, COLUMNS, field);
 
-        // Запрос ввода пользователя
-        int source_column, destination_column;
-        printf("\nEnter source column: ");
-        scanf("%d", &source_column);
-        printf("Enter destination column: ");
-        scanf("%d", &destination_column);
+    int continueGame = 1;
+    while (continueGame) {
+        int fromColumn = 0;
+        int toColumn = 0;
 
-        // Вызываем функцию для проверки возможности перемещения вниз
-        down_possible(N_ROWS, N_COLUMNS, play_area, source_column, destination_column);
+        game_field(ROWS, COLUMNS, field);  // Display the game field
 
-        // Проверяем, завершена ли игра
-        if (check(N_ROWS, N_COLUMNS, play_area)) {
-            game_field(N_ROWS, N_COLUMNS, play_area);
-            printf("\nYOU WON!\n");
-            break;
-            // Спрашиваем пользователя, хочет ли он продолжить
-            //printf("\nDo you want to continue the game? (1 - yes, 0 - no): ");
-            //scanf("%d", &continue_playing);
+        // Prompt for user input (Enter what)
+        printw("\nEnter what: ");
+        int ch;
+
+        // Get and display user input for "Enter what"
+        int i = 0;
+        while ((ch = getch()) != '\n') {
+            printw("%c", ch);
+            refresh();
+            fromColumn = fromColumn * 10 + (ch - '0');
+            i++;
+        }
+
+        // Prompt for user input (Enter where)
+        mvprintw(10, 0, "\nEnter where: ");
+
+        // Get and display user input for "Enter where"
+        i = 0;
+        while ((ch = getch()) != '\n') {
+            printw("%c", ch);
+            refresh();
+            toColumn = toColumn * 10 + (ch - '0');
+            i++;
+        }
+
+        // Perform the game logic
+        down_possible(ROWS, COLUMNS, field, fromColumn, toColumn);
+        refresh();
+
+        if (check(ROWS, COLUMNS, field)) {
+            game_field(ROWS, COLUMNS, field);  // Display the final state
+	    attron(COLOR_PAIR(2) | A_BOLD);
+            printw("\nYOU WON!\n");
+	    attroff(COLOR_PAIR(2) | A_BOLD);
+            refresh();
+            while (getch() != '\n') {}
+            continueGame = 0;
         }
     }
+
+    // Cleanup ncurses
+    endwin();
 }
