@@ -225,6 +225,8 @@ void c4() {
             printw("Player %d, enter a column (1-%d): ", player_turn, cols);
             refresh();  // Refresh the screen
             scanw("%d", &col);
+            clear();
+            print_board(rows, cols, board);
         } while (!is_valid_move(rows, cols, board, col));
 
         int row = drop_piece(rows, cols, board, col, (player_turn == 1) ? 'X' : 'O');
