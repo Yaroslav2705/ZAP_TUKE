@@ -196,7 +196,7 @@ int check_win(int rows, int cols, const char board[rows][cols], int row, int col
 int is_board_full(int rows, int cols, const char board[rows][cols]){
     for(int waq = 0; waq < cols; waq++){
         for(int svo = 0; svo < rows; svo++){
-            if(board[svo][waq] != '.'){
+            if(board[svo][waq] == '.'){
                 return 0;
             }
         }
