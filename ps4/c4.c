@@ -3,7 +3,7 @@
 #include "c4.h"
 
 // Function to get the color pair based on the symbol
-short get_color(char symbol) {
+short get_colr(char symbol) {
     switch (symbol) {
         case 'X':
             return 1;
@@ -17,7 +17,7 @@ short get_color(char symbol) {
 }
 
 // Function to initialize colors for the game
-void initialize_colors() {
+void initializ_colors() {
     start_color();
     init_pair(1, COLOR_BLUE, COLOR_WHITE);
     init_pair(2, COLOR_RED, COLOR_WHITE);
@@ -37,7 +37,8 @@ void initialize_board(int rows, int cols, char board[rows][cols]) {
 void print_board(int rows, int cols, const char board[rows][cols]) {
     // Print the rows
     clear();
-    initialize_colors();
+    initializ_colors();
+    
 
     start_color();
     init_pair(4, COLOR_BLACK, COLOR_WHITE);
@@ -46,7 +47,7 @@ void print_board(int rows, int cols, const char board[rows][cols]) {
     for (int i = 0; i < rows; ++i) {
         printw(" |");
         for (int j = 0; j < cols; ++j) {
-            short color_pair = get_color(board[i][j]);
+            short color_pair = get_colr(board[i][j]);
             attron(COLOR_PAIR(color_pair));
             printw(" %c ", board[i][j]);
             attroff(COLOR_PAIR(color_pair));
