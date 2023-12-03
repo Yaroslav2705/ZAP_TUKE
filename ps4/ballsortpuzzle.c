@@ -3,8 +3,9 @@
 #include <stdlib.h>
 #include <time.h>
 #include <stdbool.h>
-//#include "ballsortpuzzle.h"
+#include "ballsortpuzzle.h"
 
+// Function to get the color pair based on the symbol
 short get_color(char symbol) {
     switch (symbol) {
         case '!':
@@ -18,65 +19,15 @@ short get_color(char symbol) {
     }
 }
 
-void generator(const int rows, const int columns, char field[rows][columns]) {
-    srand(time(NULL));
-
-    // Проверка на случай, если rows или columns <= 2
-    if (rows <= 2 || columns <= 2) {
-        return;
-    }
-
-    // Выбор двух столбцов для пустоты
-    int pu1 = rand() % columns;
-    int pu2;
-    do {
-        pu2 = rand() % columns;
-    } while (pu2 == pu1);
-
-    // Определение количества типов символов
-    int nomir = columns - 2;
-
-    // Генерация символов для каждого типа
-    char parap[nomir];
-    for (int kak = 0; kak < nomir; kak++) {
-        parap[kak] = '!' + kak; // начинать с символа '!' и увеличивать ASCII-код по мере увеличения индекса
-    }
-
-    // Перемешивание массива символов для получения случайного порядка
-    for (int kak = nomir - 1; kak > 0; --kak) {
-        int kok = rand() % (kak + 1);
-        char temp = parap[kak];
-        parap[kak] = parap[kok];
-        parap[kok] = temp;
-    }
-
-    // Задание символов для остальных столбцов
-    int typeIndex = 0;
-    for (int pol = 0; pol < columns; pol++) {
-        // Проверка, является ли столбец одним из пустых
-        if (pol == pu1 || pol == pu2) {
-            // Если это пустой столбец, установить все строки в пробелы
-            for (int bulya = 0; bulya < rows; bulya++) {
-                field[bulya][pol] = ' ';
-            }
-        } else {
-            // Если это не пустой столбец, установить символы для каждой строки
-            for (int bulya = 0; bulya < rows; bulya++) {
-                field[bulya][pol] = parap[typeIndex];
-                typeIndex = (typeIndex + 1) % nomir;
-            }
-        }
-    }
-}
-
+// Function to initialize colors for the game
 void initialize_colors() {
     start_color();
     init_pair(1, COLOR_RED, COLOR_BLACK);
     init_pair(2, COLOR_GREEN, COLOR_BLACK);
     init_pair(3, COLOR_BLUE, COLOR_BLACK);
-    }
+}
 
-
+// Function to display the game field
 void game_field(const int rows, const int columns, char field[rows][columns]) {
     clear();
     initialize_colors();
@@ -126,172 +77,197 @@ void game_field(const int rows, const int columns, char field[rows][columns]) {
     refresh();
 }
 
+// Function to generate the initial game field
+void generator(const int rows, const int columns, char field[rows][columns]) {
+    srand(time(NULL));
 
+    // Check for the case when rows or columns <= 2
+    if (rows <= 2 || columns <= 2) {
+        return;
+    }
 
+    // Choose two columns for the empty spaces
+    int empty1 = rand() % columns;
+    int empty2;
+    do {
+        empty2 = rand() % columns;
+    } while (empty2 == empty1);
+
+    // Determine the number of symbol types
+    int num_symbols = columns - 2;
+
+    // Generate symbols for each type
+    char symbols[num_symbols];
+    for (int kak = 0; kak < num_symbols; kak++) {
+        symbols[kak] = '!' + kak; // Start with the symbol '!' and increase the ASCII code as the index increases
+    }
+
+    // Shuffle the array of symbols to get a random order
+    for (int kak = num_symbols - 1; kak > 0; --kak) {
+        int kok = rand() % (kak + 1);
+        char temp = symbols[kak];
+        symbols[kak] = symbols[kok];
+        symbols[kok] = temp;
+    }
+
+    // Set symbols for the remaining columns
+    int typeIndex = 0;
+    for (int pol = 0; pol < columns; pol++) {
+        // Check if the column is one of the empty ones
+        if (pol == empty1 || pol == empty2) {
+            // If it's an empty column, set all rows to spaces
+            for (int bulya = 0; bulya < rows; bulya++) {
+                field[bulya][pol] = ' ';
+            }
+        } else {
+            // If it's not an empty column, set symbols for each row
+            for (int bulya = 0; bulya < rows; bulya++) {
+                field[bulya][pol] = symbols[typeIndex];
+                typeIndex = (typeIndex + 1) % num_symbols;
+            }
+        }
+    }
+}
+
+// Function to check if the game is won
+bool check(const int rows, const int columns, char field[rows][columns]) {
+    for (int pol = 0; pol < columns; ++pol) {
+        for (int bulya = 1; bulya < rows; ++bulya) {
+            if (field[bulya][pol] != field[0][pol]) {
+                return false;  // Found a mismatched pair of symbols
+            }
+        }
+    }
+    return true;  // All symbols in each column are the same
+}
+
+// Function to handle the movement down in the game
 void down_possible(const int rows, const int columns, char field[rows][columns], int x, int y) {
-  // Шаг 1: Проверка границ массива
-	//initscr();
-
-  if (x < 1 || x > columns || y < 1 || y > columns) {
-	attron(COLOR_PAIR(1) | A_BOLD); // Red color, bold text
+    // Step 1: Check array bounds
+    if (x < 1 || x > columns || y < 1 || y > columns) {
+        attron(COLOR_PAIR(1) | A_BOLD); // Red color, bold text
         mvprintw(13, 0, "MUST BE SAME");
         attroff(COLOR_PAIR(1) | A_BOLD);
         refresh();
         napms(1000);
         return;  
-  }
+    }
 
-  // Шаг 2: Проверка, что x и y не совпадают
-  if (x == y) {
-	attron(COLOR_PAIR(1) | A_BOLD); // Red color, bold text
+    // Step 2: Check that x and y are not the same
+    if (x == y) {
+        attron(COLOR_PAIR(1) | A_BOLD); // Red color, bold text
         mvprintw(13, 0, "MUST BE SAME");
         attroff(COLOR_PAIR(1) | A_BOLD);
         refresh();
         napms(1000);
-        return;	
-  }
+        return;  
+    }
 
-  ///їїї
-  if( field[rows-1][x - 1] == ' ' ){
-	attron(COLOR_PAIR(1) | A_BOLD); // Red color, bold text
+    // Step 3: Check for a space in the destination column
+    if (field[rows - 1][x - 1] == ' '){
+        attron(COLOR_PAIR(1) | A_BOLD); // Red color, bold text
         mvprintw(13, 0, "MUST BE SAME");
         attroff(COLOR_PAIR(1) | A_BOLD);
         refresh();
         napms(1000);
-        return;    
-}
-  ///їїї
+        return;  
+    }
 
-  if(field[0][y - 1] != ' '){
-	attron(COLOR_PAIR(1) | A_BOLD); // Red color, bold text
+    // Step 4: Check that the source column is not empty
+    if (field[0][y - 1] != ' '){
+        attron(COLOR_PAIR(1) | A_BOLD); // Red color, bold text
         mvprintw(13, 0, "MUST BE SAME");
         attroff(COLOR_PAIR(1) | A_BOLD);
         refresh();
         napms(1000);
-        return;    	
- 
-}
+        return;  
+    }
 
-  int zkolya, vkolya;
+    int top_nonempty_row, bottom_empty_row;
 
-  // Шаг 3: Найти верхний непустой ряд в столбце x
+    // Step 5: Find the top non-empty row in column x
     for (int kak = 0; kak < rows; ++kak) {
         if (field[kak][x - 1] != ' ') {
-            zkolya = kak;
+            top_nonempty_row = kak;
             break;
         }
     }
 
-    // Шаг 4: Найти нижний пустой ряд в столбце y
+    // Step 6: Find the bottom empty row in column y
     for (int kak = rows - 1; kak >= 0; --kak) {
         if (field[kak][y - 1] == ' ') {
-            vkolya = kak;
+            bottom_empty_row = kak;
             break;
         }
     }
 
-  // Шаг 5: Проверить, что найденные ряды корректны
-  if (zkolya == -1 || vkolya == -1) {
-	attron(COLOR_PAIR(1) | A_BOLD); // Red color, bold text
+    // Step 7: Check that the found rows are valid
+    if (top_nonempty_row == -1 || bottom_empty_row == -1) {
+        attron(COLOR_PAIR(1) | A_BOLD); // Red color, bold text
         mvprintw(13, 0, "MUST BE SAME");
         attroff(COLOR_PAIR(1) | A_BOLD);
         refresh();
         napms(1000);
-        return;    
-  }
-
-  // Шаг 7: Переместить символ
-
-  if(field[zkolya][x - 1] ==field[vkolya + 1][y - 1] || field[rows - 1][y - 1] == ' '){
-
-        char tuta = field[zkolya][x - 1];
-        field[vkolya][y - 1] = tuta;
-        field[zkolya][x - 1] = ' ';
-    } else if(field[vkolya][x - 1] != field[zkolya - 1][y - 1]){    
-	attron(COLOR_PAIR(1) | A_BOLD); // Red color, bold text
-        mvprintw(13, 0, "MUST BE SAME");
-        attroff(COLOR_PAIR(1) | A_BOLD);
-        refresh();
-        napms(1000);
-        return; 
-}
-	
-
-}
-
-
-bool check(const int rows, const int columns, char field[rows][columns]) {
-    for (int pol = 0; pol < columns; ++pol) {
-        for (int bulya = 1; bulya < rows; ++bulya) {
-            if (field[bulya][pol] != field[0][pol]) {
-                return false;  // Найдена несовпадающая пара символов
-            }
-        }
-        }
-        return true;  // Все символы в каждом столбце одинаковы
-    
-}
-
-void ball_sort_puzzle() {
-    // Initialize ncurses
-    initscr();
-    keypad(stdscr, TRUE);  // Enable special keys
-    noecho();  // Don't echo user input
-    curs_set(0);  // Hide the cursor
-
-    const int ROWS = 5;
-    const int COLUMNS = 5;
-    char field[ROWS][COLUMNS];
-
-    generator(ROWS, COLUMNS, field);
-
-    int continueGame = 1;
-    while (continueGame) {
-        int fromColumn = 0;
-        int toColumn = 0;
-
-        game_field(ROWS, COLUMNS, field);  // Display the game field
-
-        // Prompt for user input (Enter what)
-        printw("\nEnter what: ");
-        int ch;
-
-        // Get and display user input for "Enter what"
-        int i = 0;
-        while ((ch = getch()) != '\n') {
-            printw("%c", ch);
-            refresh();
-            fromColumn = fromColumn * 10 + (ch - '0');
-            i++;
-        }
-
-        // Prompt for user input (Enter where)
-        mvprintw(10, 0, "\nEnter where: ");
-
-        // Get and display user input for "Enter where"
-        i = 0;
-        while ((ch = getch()) != '\n') {
-            printw("%c", ch);
-            refresh();
-            toColumn = toColumn * 10 + (ch - '0');
-            i++;
-        }
-
-        // Perform the game logic
-        down_possible(ROWS, COLUMNS, field, fromColumn, toColumn);
-        refresh();
-
-        if (check(ROWS, COLUMNS, field)) {
-            game_field(ROWS, COLUMNS, field);  // Display the final state
-	    attron(COLOR_PAIR(2) | A_BOLD);
-            printw("\nYOU WON!\n");
-	    attroff(COLOR_PAIR(2) | A_BOLD);
-            refresh();
-            while (getch() != '\n') {}
-            continueGame = 0;
-        }
+        return;  
     }
 
-    // Cleanup ncurses
+    // Step 8: Move the symbol
+    if (field[top_nonempty_row][x - 1] == field[bottom_empty_row + 1][y - 1] || field[rows - 1][y - 1] == ' ') {
+        char symbol = field[top_nonempty_row][x - 1];
+        field[bottom_empty_row][y - 1] = symbol;
+        field[top_nonempty_row][x - 1] = ' ';
+    } else if (field[bottom_empty_row][x - 1] != field[top_nonempty_row - 1][y - 1]) {
+        attron(COLOR_PAIR(1) | A_BOLD); // Red color, bold text
+        mvprintw(13, 0, "MUST BE SAME");
+        attroff(COLOR_PAIR(1) | A_BOLD);
+        refresh();
+        napms(1000);
+        return;  
+    }
+}
+
+// Main function for the Ball Sort Puzzle game
+void ball_sort_puzzle() {
+    const int N_ROWS = 5;
+    const int N_COLUMNS = 5;
+    char play_area[N_ROWS][N_COLUMNS];
+
+    initscr();  // Initialize the ncurses library
+    raw();      // Disable line buffering
+    keypad(stdscr, TRUE);
+
+    // Generate the initial game field
+    generator(N_ROWS, N_COLUMNS, play_area);
+
+    // Game loop
+    int continue_playing = 1;
+    while (continue_playing) {
+        // Display the current state of the field
+        game_field(N_ROWS, N_COLUMNS, play_area);
+
+        // User input prompt
+        int source_column, destination_column;
+        printw("\nEnter from: ");
+        refresh();
+        scanw("%d", &source_column);
+	
+        printw("\nEnter where: ");
+        refresh();
+        scanw("%d", &destination_column);
+
+        // Call the function to check the possibility of moving down
+        down_possible(N_ROWS, N_COLUMNS, play_area, source_column, destination_column);
+
+        // Check if the game is won
+        if (check(N_ROWS, N_COLUMNS, play_area)) {
+            game_field(N_ROWS, N_COLUMNS, play_area);
+            attron(COLOR_PAIR(2) | A_BOLD);
+            printw("\nYOU WON!\n");
+            attroff(COLOR_PAIR(2) | A_BOLD);
+            refresh();
+            break;
+        }
+    }
+    getch();
     endwin();
 }
