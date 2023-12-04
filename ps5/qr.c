@@ -59,3 +59,8 @@ void blocks_to_bytes(const int cols, const int offset, bool blocks[offset * 8][c
         }
     }
 }
+
+int main(){
+
+    return 0;
+}
