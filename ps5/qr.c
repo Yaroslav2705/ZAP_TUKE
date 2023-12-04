@@ -9,11 +9,11 @@ void encode_char(const char character, bool bits[8]) {
 }
 
 char decode_byte(const bool bits[8]) {
-    char result = 0;
+    char itog = 0;
     for (int i = 0; i < 8; ++i) {
-        result = (result << 1) | bits[i];
+        itog = (itog << 1) | bits[i];
     }
-    return result;
+    return itog;
 }
 
 void encode_string(const char string[], bool bytes[strlen(string) + 1][8]) {
@@ -31,20 +31,20 @@ void encode_string(const char string[], bool bytes[strlen(string) + 1][8]) {
 
 void decode_bytes(const int rows, bool bytes[rows][8], char string[rows]) {
     for (int i = 0; i < rows; ++i) {
-        char decoded_char = 0;
+        char prosto = 0;
         for (int j = 0; j < 8; ++j) {
-            decoded_char = (decoded_char << 1) | bytes[i][j];
+            prosto = (prosto << 1) | bytes[i][j];
         }
-        string[i] = decoded_char;
+        string[i] = prosto;
     }
 }
 
 void bytes_to_blocks(const int cols, const int offset, bool blocks[offset * 8][cols], const int rows, bool bytes[rows][8]) {
     for (int i = 0; i < rows; ++i) {
         for (int j = 0; j < 8; ++j) {
-            int block_row = (i / cols) * 8 + j;
-            int block_col = i % cols;
-            blocks[block_row][block_col] = bytes[i][j];
+            int ryad = (i / cols) * 8 + j;
+            int colonka = i % cols;
+            blocks[ryad][colonka] = bytes[i][j];
         }
     }
 }
@@ -53,9 +53,9 @@ void bytes_to_blocks(const int cols, const int offset, bool blocks[offset * 8][c
 void blocks_to_bytes(const int cols, const int offset, bool blocks[offset * 8][cols], const int rows, bool bytes[rows][8]) {
     for (int i = 0; i < rows; ++i) {
         for (int j = 0; j < 8; ++j) {
-            int block_row = (i / 8) * offset + j;
-            int block_col = i % offset;
-            bytes[i][j] = blocks[block_row][block_col];
+            int ryadok = (i / 8) * offset + j;
+            int colonka = i % offset;
+            bytes[i][j] = blocks[ryadok][colonka];
         }
     }
 }
