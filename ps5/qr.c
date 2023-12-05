@@ -16,16 +16,19 @@ char decode_byte(const bool bits[8]) {
     return itog;
 }
 
-void encode_string(const char string[], bool bytes[strlen(string) + 1][8]) {
-    for (int i = 0; i < strlen(string); ++i) {
-        for (int j = 7; j >= 0; --j) {
-            bytes[i][j] = (string[i] >> j) & 1;
+void encode_string(const char string[], bool bytes[strlen(string)+1][8]) {
+    int length = strlen(string);
+
+    for (int i = 0; i < length; ++i) {
+        char currentChar = string[i];
+
+        for (int j = 0; j < 8; ++j) {
+            bytes[i][j] = (currentChar & (1 << (7 - j))) != 0;
         }
     }
-
-    // Закодируем символ окончания строки '\0'
-    for (int j = 7; j >= 0; --j) {
-        bytes[strlen(string)][j] = ('\0' >> j) & 1;
+    
+    for (int j = 0; j < 8; ++j) {
+        bytes[length][j] = ((char)0 & (1 << (7 - j))) != 0;
     }
 }
 
@@ -53,9 +56,17 @@ void bytes_to_blocks(const int cols, const int offset, bool blocks[offset * 8][c
 void blocks_to_bytes(const int cols, const int offset, bool blocks[offset * 8][cols], const int rows, bool bytes[rows][8]) {
     for (int i = 0; i < rows; ++i) {
         for (int j = 0; j < 8; ++j) {
-            int ryadok = (i / 8) * offset + j;
-            int colonka = i % offset;
-            bytes[i][j] = blocks[ryadok][colonka];
+            bytes[i][j] = false;
+        }
+    }
+
+    int boba = 0;
+
+    for (int i = 0; i < offset * 8; ++i) {
+        for (int j = 0; j < cols; ++j) {
+            bytes[boba / 8][boba % 8] = blocks[i][j];
+
+            boba++;
         }
     }
 }
