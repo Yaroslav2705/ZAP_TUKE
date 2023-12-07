@@ -61,6 +61,7 @@ void blocks_to_bytes(const int cols, const int offset, bool blocks[offset * 8][c
     int pap = 0;
     for (int kak = 0; kak < rows; ++kak) {
         //int pap = 0;
+        //int jk;
         if(kak<cols){
             for (int kok = 0; kok < 8; ++kok) {
                 pop[kok] = blocks[kok][kak];
