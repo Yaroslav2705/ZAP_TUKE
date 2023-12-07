@@ -54,16 +54,27 @@ void bytes_to_blocks(const int cols, const int offset, bool blocks[offset * 8][c
 
 
 void blocks_to_bytes(const int cols, const int offset, bool blocks[offset * 8][cols], const int rows, bool bytes[rows][8]) {
-     for (int i = 0; i < offset; ++i) {
-        // Проходим по каждому столбцу
-        for (int j = 0; j < cols; ++j) {
-            // Проходим по каждому биту в блоке
-            for (int k = 0; k < 8; ++k) {
-                // Вычисляем индекс строки в массиве bytes
-                int row_index = i * 8 + k;
-
-                // Заполняем массив bytes соответствующим битом из блока
-                bytes[row_index][j] = blocks[i * 8 + k][j];
+    int pop[32];
+    for (int kak = 0; kak < 32; ++kak) {
+        pop[kak] = 0;
+    }
+    int pap = 0;
+    for (int kak = 0; kak < rows; ++kak) {
+        //int pap = 0;
+        if(kak<cols){
+            for (int kok = 0; kok < 8; ++kok) {
+                pop[kok] = blocks[kok][kak];
+            }
+            for (int kik = 0; kik < 8; ++kik) {
+                bytes[kak][kik] = pop[kik];
+            }
+        } else {
+            for (int kok = 0; kok < 8; ++kok) {
+                pop[kok] = blocks[8+kok][pap];
+            }
+            pap++;
+            for (int kik = 0; kik < 8; ++kik) {
+                bytes[kak][kik] = pop[kik];
             }
         }
     }
