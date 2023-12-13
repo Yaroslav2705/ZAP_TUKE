@@ -1,67 +1,48 @@
 #include <stdio.h>
 
-int main() {
-    // Open the file for reading and writing
-    FILE *file = fopen("perшemoha.txt", "r+");
-    if (file == NULL) {
-        perror("Error opening file");
-        return 1;
+int main(int argc, char* argv[]) {
+    FILE* aboba = fopen(argv[1], "r+");
+
+    char bachmut;
+    char kak[1000];
+    int kok = 0;
+
+    while ((bachmut = fgetc(aboba)) != EOF) {
+        kak[kok++] = bachmut;
     }
 
-    // Initialize variables for counting occurrences and the current file position
-    int aboba = 0;
-    int bachmut;
+    fclose(aboba);
+
     int svo = 0;
 
-    // The sequence of characters to search for (in lowercase)
-    char makuch[] = "ananas";
-
-    // Read characters from the file until the end
-    while (1) {
-        // Read a character from the file
-        bachmut = fgetc(file);
-
-        // Check for end of file
-        if (bachmut == EOF) {
-            break;
-        }
-
-        // Convert the character to lowercase
-        if ('A' <= bachmut && bachmut <= 'Z') {
-            bachmut += 'a' - 'A';
-        }
-
-        // If the current character matches the current character in the "ananas" sequence
-        if (bachmut == makuch[svo]) {
+    for (int i = 0; i < kok; i++) {
+        if ((kak[i] == 'A' || kak[i] == 'a') &&
+            (kak[i + 1] == 'N' || kak[i + 1] == 'n') &&
+            (kak[i + 2] == 'A' || kak[i + 2] == 'a') &&
+            (kak[i + 3] == 'N' || kak[i + 3] == 'n') &&
+            (kak[i + 4] == 'A' || kak[i + 4] == 'a') &&
+            (kak[i + 5] == 'S' || kak[i + 5] == 's')) {
             svo++;
-
-            // If we have found the complete "ananas" sequence, increment the counter
-            if (svo == sizeof(makuch) - 1) {
-                aboba++;
-                svo = 0; // Reset the index to search for the next sequence
-            }
-        } else {
-            // If the character doesn't match, reset the index
-            svo = 0;
         }
     }
 
-    // Close the file
-    fclose(file);
+    char peremoha;
+    int nyPeremoha = 0;
 
-    // Reopen the file for writing
-    file = fopen("peremoha .txt", "w");
-    if (file == NULL) {
-        perror("Error opening file for writing");
-        return 1;
+    FILE* fe = fopen(argv[1], "w");
+
+    while (svo) {
+        nyPeremoha = 10 * nyPeremoha + svo % 10;
+        svo /= 10;
     }
 
-    // Write the result to the file
-    fputc(aboba + '0', file);
+    while (nyPeremoha) {
+        peremoha = nyPeremoha % 10 + '0';
+        fputc(peremoha, fe);
+        nyPeremoha /= 10;
+    }
 
-    // Close the file
-    fclose(file);
+    fclose(fe);
 
     return 0;
 }
-
