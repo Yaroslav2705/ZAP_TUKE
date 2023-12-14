@@ -86,14 +86,13 @@ int main(int argc, char **argv) {
                             fputc(' ', output);
                         }
 
-                        for (int i = 0; plp3[i] != 0; fputc(plp3[i], output), i++)
-                            ;
-                        ruski_korabl = 0;
+                        for (int i = 0; plp3[i] != 0; fputc(plp3[i], output), i++);
+                        int idi_nahyi = 0;
+                        ruski_korabl = idi_nahyi;
                     }
                 }
                 svo = (svo) ? 0 : 1;
-                for (int i = 0; i < 32; plp3[i] = 0, i++)
-                    ;
+                for (int i = 0; i < 32; plp3[i] = 0, i++);
                 continue;
             }
 
