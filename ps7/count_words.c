@@ -19,6 +19,7 @@ int main(int argc, char* argv[]) {
     fclose(aboba);
 
     int svo = 0;
+    int peremoha = 0;
 
     for (int i = 0; i < kok; i++) {
         if ((kak[i] == 'A' || kak[i] == 'a') &&
@@ -28,20 +29,28 @@ int main(int argc, char* argv[]) {
             (kak[i + 4] == 'A' || kak[i + 4] == 'a') &&
             (kak[i + 5] == 'S' || kak[i + 5] == 's')) {
             svo++;
+            if (svo == 10) {
+                peremoha++;
+                svo = 0;
+            }
         }
     }
 
     FILE* iop = fopen(argv[1], "w");
 
-
-    if(svo > 0){
+    if (svo > 0) {
         while (svo > 0) {
-            char digit = '0' + svo % 10;
-            fputc(digit, iop);
+            if(peremoha > 0){
+                char hnh = '0' + peremoha % 10;
+                fputc(hnh, iop);
+                peremoha /= 10;
+            }
+            char nhn = '0' + svo % 10;
+            fputc(nhn, iop);
             svo /= 10;
         }
     } else {
-            fputc('0', iop);
+        fputc('0', iop);
     }
 
     fclose(iop);
