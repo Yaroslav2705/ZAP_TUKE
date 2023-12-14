@@ -1,78 +1,110 @@
 #include <stdio.h>
 
-int main(int argc, char *argv[]) {
-
-    FILE *inputFile, *outputFile;
-    int aboba;
-    int bachmut = 0;  // флаг, указывающий, находимся ли внутри секции между START и STOP
-    int peremoha = 0;       // счетчик слов
-
-    // Открываем файлы
-    inputFile = fopen(argv[1], "r");
-    if (inputFile == NULL) {
-        //perror("Ошибка при открытии входного файла");
-        return 1;
+int is_start(char plp1[5]) {
+    const char start[] = "START";
+    for (int a = 0; a < 5; a++) {
+        if (plp1[a] != start[a]) {
+            return 0; // Not a match
+        }
     }
+    return 1; // Match
+}
 
-    outputFile = fopen(argv[2], "w");
-    if (outputFile == NULL) {
-        //perror("Ошибка при открытии выходного файла");
-        fclose(inputFile);
-        return 1;
+int is_stop(char plp2[4]) {
+    const char stop[] = "STOP";
+    for (int a = 0; a < 4; a++) {
+        if (plp2[a] != stop[a]) {
+            return 0; // Not a match
+        }
     }
+    return 1; // Match
+}
 
-    // Считываем и обрабатываем символы из входного файла
-    while ((aboba = fgetc(inputFile)) != EOF) {
-        // Если находим слово START, включаем флаг bachmut
-        if (aboba == 'S') {
-            bachmut = 1;
-            // Пропускаем символы до конца слова START
-            while ((aboba = fgetc(inputFile)) != EOF && aboba != ' ') {
-                // пропускаем
+int main(int argc, char **argv) {
+    if (argc == 3) {
+        FILE *input = fopen(argv[1], "r");
+        if (input == NULL) {
+            //perror("Error opening input file");
+            return 1;
+        }
+
+        FILE *output = fopen(argv[2], "w");
+        if (output == NULL) {
+            //perror("Error opening output file");
+            fclose(input);
+            return 1;
+        }
+
+        char plp1[5] = {0};
+        char plp2[4] = {0};
+        char plp3[32] = {0};
+
+        int aboba = 0;
+        int bachmut = 0;
+        int svo = 0;
+        int peremoha = 1;
+        int ruski_korabl = 1;
+        char kok;
+
+
+        while ((kok = fgetc(input)) != EOF) {
+            if (aboba == 5) {
+                aboba = 4;
+                for (int i = 0; i < 4; i++) {
+                    plp1[i] = plp1[i + 1];
+                }
+            }
+            plp1[aboba++] = kok;
+            if (is_start(plp1)) {
+                break;
             }
         }
 
-        // Если внутри секции
-        if (bachmut) {
-            // Если находим слово STOP, выключаем флаг bachmut
-            if (aboba == 'S') {
+        aboba = 0;
+
+        while ((kok = fgetc(input)) != EOF) {
+            if (aboba == 4) {
+                aboba = 3;
+                for (int i = 0; i < 3; i++) {
+                    plp2[i] = plp2[i + 1];
+                }
+            }
+
+            plp2[aboba++] = kok;
+
+            if (is_stop(plp2)) {
+                break;
+            }
+
+            if (kok == ' ') {
                 bachmut = 0;
-                // Пропускаем символы до конца слова STOP
-                while ((aboba = fgetc(inputFile)) != EOF && aboba != ' ') {
-                    // пропускаем
-                }
-            } else {
-                // Если текущий символ - буква, то это начало слова
-                if ((aboba >= 'a' && aboba <= 'z') || (aboba >= 'A' && aboba <= 'Z')) {
-                    // Если это каждое второе слово, записываем его в выходной файл
-                    if (peremoha % 2 == 1) {
-                        if (peremoha > 1) {
-                            fputc(' ', outputFile);  // добавляем пробел между словами, кроме первого слова
-                        }
-                        fputc(aboba, outputFile);
-                        while ((aboba = fgetc(inputFile)) != EOF && (aboba == ' ' || aboba == '\n')) {
-                            // пропускаем дополнительные пробелы и символы новой строки
-                        }
-                        while (aboba != EOF && aboba != ' ' && aboba != '\n') {
-                            // записываем оставшиеся символы слова
-                            fputc(aboba, outputFile);
-                            aboba = fgetc(inputFile);
-                        }
+                if (!svo) {
+                    if (peremoha) {
+                        peremoha = 0;
                     } else {
-                        // Пропускаем слово
-                        while ((aboba = fgetc(inputFile)) != EOF && aboba != ' ' && aboba != '\n') {
-                            // пропускаем
+                        if (!ruski_korabl) {
+                            fputc(' ', output);
                         }
+
+                        for (int i = 0; plp3[i] != 0; fputc(plp3[i], output), i++)
+                            ;
+                        ruski_korabl = 0;
                     }
-                    peremoha++;
                 }
+                svo = (svo) ? 0 : 1;
+                for (int i = 0; i < 32; plp3[i] = 0, i++)
+                    ;
+                continue;
             }
+
+            plp3[bachmut] = kok;
+            bachmut += 1;
         }
+
+        fclose(input);
+        fclose(output);
+        return 0;
     }
 
-    // Закрываем файлы
-    fclose(inputFile);
-    fclose(outputFile);
-
-    return 0;
+    return 1;
 }
