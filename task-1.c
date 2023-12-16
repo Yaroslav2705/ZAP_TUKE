@@ -1,5 +1,5 @@
 #include <superkarel.h>
-
+//proverka
 int main(){
 turn_on("task-1.kw");
 set_step_delay(100);
